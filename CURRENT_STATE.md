@@ -3,7 +3,9 @@
 Last structured update: 2026-09-07
 
 ## Status
-**Candidate / waiting on deal**
+**Two finalist candidates / waiting on deal + history**
+
+## Private acquisition details removed
 
 ## Private acquisition details removed
 
@@ -55,15 +57,17 @@ Last structured update: 2026-09-07
 - Heater-hose connector/bleeder condition and whether it is still the original plastic piece
 
 ## Next evidence wanted
-1. Dealer / dealer contact update
-2. February 14, 2026 repair order for front-cover, water-pump, coolant, alignment, and A/C work
-3. August 7, 2026 Peoria Nissan inspection/work order
-4. PPI + collision/body inspection notes
-5. Better photos / underbody photos if available
-6. Exact current wheel/tire/brake information
-7. Exact current suspension information
-8. Exact head-unit/audio information
-9. Clarification on the rapid 2025–2026 ownership changes and March 2026 lien entry
+1. Dealer / dealer contact update on the white car
+2. CARFAX/history + refresh invoices for the red car
+3. February 14, 2026 repair order for front-cover, water-pump, coolant, alignment, and A/C work
+4. August 7, 2026 Peoria Nissan inspection/work order
+5. PPI + collision/body inspection notes for whichever finalist survives history review
+6. Better photos / underbody photos if available
+7. Exact current wheel/tire/brake information
+8. Exact current suspension information
+9. Exact head-unit/audio information
+10. White: clarify rapid 2025–2026 ownership changes and March 2026 lien entry
+11. Red: verify why engine/transmission were removed, shop identity, exact parts, CSC, oil-gallery gasket work, and warranty
 
 ## Next build gate
 Do not lock fitment-critical wheel, tire, or air-suspension purchases until the actual car is acquired and measured.
