@@ -1,6 +1,24 @@
 window.FOREVER_Z_PUBLIC_DATA = {
-  updatedAt: "2026-10-09",
+  updatedAt: "2026-11-04",
   items: [
+    {
+      type:"Update", id:"upd-2026-11-04-baseline", date:"2026-11-04",
+      title:"Brakes done. Fresh filters. Another good weekend in the garage.",
+      summary:"The front and rear Z1 Ceramic Street pads are installed and bedded in, and the brakes are feeling good on the road. The Z1 drop-in engine air filters and OEM cabin filter are installed too. Next up for November 7–8: six Denso spark plugs and the Z1 hood struts.",
+      category:"Maintenance", slug:"brakes-filters-weekend-plan"
+    },
+    {
+      type:"Service", id:"svc-2026-10-31-brakes", date:"2026-10-31",
+      title:"Front and rear brake pads replaced",
+      summary:"Z1 Ceramic Street pads installed on all four wheels with the Akebono Sport brakes. Bedding completed; owner reports the brakes feel good as of November 4.",
+      category:"Maintenance", slug:"z1-brake-pads-installed"
+    },
+    {
+      type:"Service", id:"svc-2026-11-04-filters", date:"2026-11-04",
+      title:"Engine and cabin filters installed",
+      summary:"Z1 drop-in engine air filters and OEM cabin filter confirmed installed on November 4; exact installation mileage and date were not recorded.",
+      category:"Maintenance", slug:"fresh-engine-cabin-filters"
+    },
     {
       type:"Update",
       id:"upd-2026-10-09-audio-complete",
@@ -157,14 +175,17 @@ window.FOREVER_Z_PUBLIC_DATA = {
       category:"Engine / maintenance baseline",
       intro:"Known maintenance first. Unknown history becomes a known starting point before bigger mechanical decisions.",
       items:[
-        {status:"Ordered",part:"Denso VQ37VHR spark plugs",qty:6,note:"Next engine-baseline job; plug wells, boots and coils will be inspected at the same time."}
+        {status:"Installed",part:"Z1 Ceramic Street front and rear brake pads",note:"Installed October 31; bedded in and feeling good on the road."},
+        {status:"Installed",part:"Z1 drop-in engine air filters",qty:2,note:"Installation confirmed November 4, 2026."},
+        {status:"Installed",part:"OEM cabin air filter",note:"Installation confirmed November 4, 2026."},
+        {status:"Ordered",part:"Denso VQ37VHR spark plugs",qty:6,note:"Planned for November 7–8, 2026; inspect plug wells, boots and coils while open."}
       ]
     },
     {
       category:"Hood / quality-of-life",
       intro:"Small parts that make the car nicer to work on and live with.",
       items:[
-        {status:"Ordered",part:"Z1 370Z Hood Struts",qty:1,note:"Will retire the factory prop rod."},
+        {status:"Ordered",part:"Z1 370Z Hood Struts",qty:1,note:"Installation planned for November 7–8, 2026."},
         {status:"Ordered",part:"OEM '09–'22 Nissan 370Z Hood Release Lever",qty:1,note:"Fresh OEM replacement."},
         {status:"Ordered",part:"Z1 Motorsports Decal Set",qty:1,note:"Small finishing detail for the build."}
       ]
@@ -180,14 +201,18 @@ window.FOREVER_Z_PUBLIC_DATA = {
     }
   ],
   parts: [
+        {status:"Installed",part:"Z1 Ceramic Street front and rear brake pads",note:"Installed October 31; bedded in and feeling good on the road."},
+        {status:"Installed",part:"Z1 drop-in engine air filters",qty:2,note:"Installation confirmed November 4, 2026."},
+        {status:"Installed",part:"OEM cabin air filter",note:"Installation confirmed November 4, 2026."},
+
     {status:"Installed",part:"Kenwood DMX7706S",note:"Mounted in the factory dash structure and operating normally.",image:"assets/public/kenwood-dash-install.webp"},
     {status:"Installed",part:"KICKER 51KSS6504 KS 6.5-inch front components",note:"Front door woofers, tweeters and passive crossovers installed; polarity verified on the car."},
     {status:"Installed",part:"NVX NDA11005 5-channel amp",note:"Mounted neatly in the cubby behind the passenger seat, powered, grounded and operational. Factory Bose amp is bypassed.",image:"assets/public/nvx-amp-cubby.webp"},
     {status:"Installed",part:"KICKER 44TL7S102 Solo-Baric L7S loaded 10",note:"Working 2-ohm square subwoofer in a thin-profile loaded enclosure; 600W RMS recommended amplifier power."},
     {status:"Returning",part:"Prior used KICKER 46TL7T102 L7T loaded 10",note:"Failed playback and battery-pop testing; return processed.",image:"assets/public/used-sub-trunk.webp"},
-    {status:"Ordered",part:"Z1 370Z Hood Struts",qty:1,note:"Quality-of-life upgrade to retire the factory hood prop."},
+    {status:"Ordered",part:"Z1 370Z Hood Struts",qty:1,note:"Installation planned for November 7–8, 2026."},
     {status:"Ordered",part:"OEM '09–'22 Nissan 370Z Hood Release Lever",qty:1,note:"Fresh OEM replacement for the aging hood-release hardware."},
-    {status:"Ordered",part:"Denso VQ37VHR Spark Plug",qty:6,note:"Six plugs for the ignition baseline. Inspect plug wells and coils while they are out; coils stay diagnosis-only."},
+    {status:"Ordered",part:"Denso VQ37VHR Spark Plug",qty:6,note:"Planned for November 7–8, 2026. Inspect plug wells and coils while open; coils stay diagnosis-only."},
     {status:"Ordered",part:"Z1 Motorsports Decal Set",qty:1,note:"A small finishing touch for the build."},
     {status:"Contingency",part:"Fast Intentions resonated HFCs",note:"Only if P0420/P0430 return after plugs, leak/fueling checks and a clean drive cycle."},
     {status:"Selected",part:"Continental DWS06 Plus",note:"245/40ZR19 front · 285/35ZR19 rear on the factory NISMO wheels."}
