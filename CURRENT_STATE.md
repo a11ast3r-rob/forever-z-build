@@ -1,6 +1,14 @@
 # Forever Z — Current State
 
-Last structured update: **2026-10-04**
+Last maintenance update: **2026-11-04**
+
+## 2026-11-04 — Brakes and filters complete; weekend plan
+
+- Front and rear Z1 Ceramic Street pads installed October 31 and bedded in; brakes now reported feeling good.
+- Z1 drop-in engine air filters and OEM cabin filter confirmed installed. Exact filter installation date and mileage not recorded.
+- Planned for November 7–8: six Denso VQ37VHR spark plugs and Z1 hood struts. These remain pending, not completed.
+
+
 
 ## Status
 

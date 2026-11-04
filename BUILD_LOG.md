@@ -3,6 +3,12 @@
 This file preserves the chronological history. The website shows the current plan; this log shows how we got there.
 
 
+## 2026-11-04 — Brakes and filters complete; weekend plan
+
+- Front and rear Z1 Ceramic Street pads installed October 31 and bedded in; brakes now reported feeling good.
+- Z1 drop-in engine air filters and OEM cabin filter confirmed installed. Exact filter installation date and mileage not recorded.
+- Planned for November 7–8: six Denso VQ37VHR spark plugs and Z1 hood struts. These remain pending, not completed.
+
 ## 2026-09-29 — ANCEL confirms both-bank catalyst codes + Phase 0 repair order
 
 New evidence:
