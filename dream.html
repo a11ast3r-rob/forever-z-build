@@ -18,6 +18,23 @@ input{width:20px;height:20px;flex:none;accent-color:#e43d46;margin:0}label:has(:
 .btn{cursor:pointer;font-size:14px}button:hover{border-color:#ff7d84}.tray{cursor:auto;position:fixed;bottom:0;left:0;right:0;background:#10151dfa;border-top:1px solid #414b5a;padding:14px max(14px,calc((100% - 1100px)/2)) calc(14px + env(safe-area-inset-bottom));z-index:2}
 output{font-size:20px;font-weight:900;margin-right:auto}.card p{margin-bottom:0}.card h3{margin:0}
 @media(max-width:650px){details{padding:0 12px}summary,label{font-size:14px;gap:8px}.tray{gap:6px}.btn{padding:12px 9px;font-size:13px}.hero .lead{font-size:14px}output{font-size:15px}.tray{flex-wrap:wrap}.tray output{min-width:130px}.tray .btn{padding:10px 7px}.toplinks{gap:5px}}
+
+.spec{margin:0 0 18px 32px;font-size:14px;line-height:1.55;color:var(--muted)}
+.spec p,.explain{font-size:14px;color:var(--soft);margin:6px 0 10px}
+.spec a{color:#ffacb2;text-decoration:underline;text-underline-offset:3px;padding:9px 0}
+.spec code{font:inherit;color:var(--soft);overflow-wrap:anywhere}
+.spec em{font-style:normal;font-weight:750;color:var(--green);margin-right:8px}
+[data-kind="Estimate"] em,[data-kind="Starting price"] em,#warning{color:var(--amber)}
+[data-kind="Hold"] em,[data-kind="Sold out"] em{color:#ff929b}
+.spec s{margin-right:8px}.order{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px}
+select,input[type=search]{background:#10151d;color:var(--text);border:1px solid #485361;border-radius:10px;padding:10px;font:inherit;min-height:44px;max-width:100%;font-size:16px}
+.order select{margin-left:auto}.order select.done{color:var(--green)}
+.filter input{flex:1 1 220px;width:100%;min-width:0}.filter{margin:16px 0}
+#stats h3{margin:10px 0 0;font-size:19px}#stats .eyebrow{letter-spacing:.09em}
+summary strong,label b{white-space:nowrap}label{padding-bottom:7px}
+output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
+[hidden]{display:none!important}.shell{padding-bottom:165px}.tray{flex-wrap:wrap}
+@media(max-width:650px){.spec{margin-left:0}.spec a{font-size:13px}.order{gap:4px 12px}summary small{display:none}.tray output{flex:1 1 100%}.tray{padding-top:9px}#stats .card{padding:12px}#stats h3{font-size:17px}.filter select{flex:1}.tray .btn{flex:1}}
 </style></head>
 <body><main class="shell">
 <nav class="topbar"><b>FOREVER Z</b><div class="toplinks"><a class="btn" href="showcase.html">← Build journal</a><a class="btn" href="#parts">Parts</a><a class="btn" href="wishlist.html">Gift wishlist</a></div></nav>
@@ -26,97 +43,318 @@ output{font-size:20px;font-weight:900;margin-right:auto}.card p{margin-bottom:0}
 <h1>DREAM <span>BUILD</span></h1>
 <p class="lead">Keep the original VQ37VHR. Give it a little more room to breathe. We’re dreaming of 310–325 whp on pump gas and a car we’d still take on a thousand-mile road trip.</p>
 </div><a href="dragon.webp"><img src="dragon.webp" width="1774" height="444" style="height:auto" alt="Open the full concept render of #0662 aired out on white six-spokes with a blue and red dragon wrap"></a></header>
-<section id="parts"><div class="section-head"><div><div class="eyebrow">THE GARAGE · PARTS PLAN</div><h2>What goes on the shelf first?</h2></div><button class="btn" id="starter">Load first 10 · $1,645</button></div>
-<p>Open a project and pick parts to price out. Our first ten include the oil pressure gauge, gallery gaskets and a shift knob we can enjoy right away. Loading the first ten replaces your picks. Picks stay on this device. They don’t mark anything as bought.</p>
-<details><summary><small>01</small>Engine refresh<strong>$2,585</strong></summary><p>Check hot oil pressure, compression and leak-down first. If the front cover comes off, price the overlapping work together. Healthy rings and heads stay put.</p>
-<label><input type="checkbox" value="100" data-first><span>Z1 oil gallery gaskets and hardware</span><b>$100</b></label>
-<label><input type="checkbox" value="150" data-first><span>OEM water pump</span><b>$150</b></label>
-<label><input type="checkbox" value="70" data-first><span>OEM thermostat and gasket</span><b>$70</b></label>
-<label><input type="checkbox" value="125" data-first><span>Front crank seal, timing cover seals and O-rings</span><b>$125</b></label>
-<label><input type="checkbox" value="50" data-first><span>PCV valves ×2</span><b>$50</b></label>
-<label><input type="checkbox" value="110" data-first><span>Intake manifold and throttle body gaskets</span><b>$110</b></label>
-<label><input type="checkbox" value="150" ><span>OEM primary timing chain</span><b>$150</b></label>
-<label><input type="checkbox" value="200" ><span>OEM secondary chains ×2</span><b>$200</b></label>
-<label><input type="checkbox" value="300" ><span>OEM timing chain tensioners</span><b>$300</b></label>
-<label><input type="checkbox" value="250" ><span>OEM timing guides</span><b>$250</b></label>
-<label><input type="checkbox" value="500" ><span>OEM valve covers · both banks</span><b>$500</b></label>
-<label><input type="checkbox" value="80" ><span>Valve cover gaskets</span><b>$80</b></label>
-<label><input type="checkbox" value="150" ><span>PCV and breather hoses</span><b>$150</b></label>
-<label><input type="checkbox" value="50" ><span>Gates or OEM accessory belt</span><b>$50</b></label>
-<label><input type="checkbox" value="150" ><span>OEM belt tensioner</span><b>$150</b></label>
-<label><input type="checkbox" value="150" ><span>OEM idler pulleys</span><b>$150</b></label>
+<section id="parts"><div class="section-head"><div><div class="eyebrow">THE GARAGE · PARTS PLAN</div><h2>What goes on the shelf first?</h2></div><button class="btn" id="starter">Load first 10</button></div>
+<p>Pick parts for #0662 or load our first ten to replace your picks. Mark what’s on the shelf and what’s on the car. Picks and progress stay in this browser.</p>
+<div class="grid three" id="stats"><div class="card"><div class="eyebrow">LISTINGS &amp; STARTING PRICES</div><h3 id="listed"></h3></div><div class="card"><div class="eyebrow">ESTIMATES</div><h3 id="estimated"></h3></div><div class="card"><div class="eyebrow">STILL TO BUY · ALL PROJECTS</div><h3 id="remaining"></h3></div></div>
+<p class="explain">Price check · December 14, 2026 · USD. Listed prices are snapshots. Struck-through amounts show regular prices. Starting prices may change with options. Estimates stay in the budget until we have a match. Holds are excluded. Fitment notes use seller catalogs for the 2013 NISMO 6MT. Confirm options by VIN. Z1 numbers identify store listings.</p>
+<div class="toplinks filter"><input type="search" placeholder="Find a part or number" aria-label="Search parts"><select id="filter" aria-label="View parts"><option>All parts</option><option>My picks</option><option>First 10</option><option>Listed prices</option><option>Estimates</option><option>Holds</option><option>Planned</option><option>Purchased</option><option>Installed</option></select><button class="btn" id="reset">Show all</button></div>
+<p id="none" hidden>No matching parts. Try another search or show all.</p><p id="warning" role="status" hidden>Browser storage is unavailable. Changes only last while this page is open.</p>
+<details><summary><small>01</small>Engine refresh<strong></strong></summary><p>Check hot oil pressure, compression and leak-down first. If the front cover comes off, price the overlapping work together. Healthy rings and heads stay put.</p>
+<article class="part" data-id="0" data-kind="Listed">
+<label><input type="checkbox" value="7499" data-first ><span>Z1 oil gallery gaskets and hardware</span><b>$74.99</b></label>
+<div class="spec"><div><em>Listed</em> </div>
+<p>Two upgraded gaskets, two O-rings and 20 bolts for the VQ37VHR. Don’t add the gallery option to the seal kit.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-timing-cover/z1-motorsports/370z-g37-vq37vhr-rear-timing-cover-oil-gallery-gasket-kit-p-17916.html">Z1 #17916 ↗</a><select aria-label="Status for Z1 oil gallery gaskets and hardware"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="1" data-kind="Listed">
+<label><input type="checkbox" value="9813" data-first ><span>OEM water pump</span><b>$98.13</b></label>
+<div class="spec"><div><em>Listed</em> <code>B1010-JK20A</code></div>
+<p>The VQ37VHR pump includes its O-rings. Skip the extra pump option in the timing kit.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/water-pump-fan-and-thermostat/nissan/oem-vq35hr-vq37vhr-water-pump-p-7474.html">Z1 #7474 ↗</a><select aria-label="Status for OEM water pump"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="2" data-kind="Listed">
+<label><input type="checkbox" value="4743" data-first ><span>OEM thermostat and gasket</span><b>$47.43</b></label>
+<div class="spec"><div><em>Listed</em> <code>21200-31U03 + 13050-31U00</code></div>
+<p>Housing assembly $39.94 plus $7.49 gasket. The seal kit already covers the gasket.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/water-pump-fan-and-thermostat/nissan/oem-vq37vhr-hr-hybrid-thermostat-housing-assembly-p-10912.html">Z1 #10912 · Thermostat ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/water-pump-fan-and-thermostat/nissan/oem-vq-vr38-thermostat-gasket-p-5362.html">Z1 #5362 · Gasket ↗</a><select aria-label="Status for OEM thermostat and gasket"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="3" data-kind="Listed">
+<label><input type="checkbox" value="8499" data-first ><span>Front crank seal, timing cover seals and O-rings</span><b>$84.99</b></label>
+<div class="spec"><div><em>Listed</em> </div>
+<p>Includes the crank seal, thermostat gasket and gallery O-rings. The gallery kit also supplies those rings. RTV is separate.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-timing-cover/nissan/vq35hr-vq37vhr-timing-cover-ring-and-seal-kit-p-9484.html">Z1 #9484 ↗</a><select aria-label="Status for Front crank seal, timing cover seals and O-rings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="4" data-kind="Listed">
+<label><input type="checkbox" value="4808" data-first ><span>PCV valves ×2</span><b>$48.08</b></label>
+<div class="spec"><div><em>Listed</em> <code>11810-EY00A ×2</code></div>
+<p>Two at $24.04. The driver’s valve cover includes one valve.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/crankcase-ventilation-pcv/nissan/oem-pcv-valve-p-5745.html">Z1 #5745 ↗</a><select aria-label="Status for PCV valves ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="5" data-kind="Listed">
+<label><input type="checkbox" value="14206" data-first ><span>Intake manifold and throttle body gaskets</span><b>$142.06</b></label>
+<div class="spec"><div><em>Listed</em> <code>14032-JK21A · 14035-JP00A ×2 · 16175-JK21A ×2</code></div>
+<p>2013 NISMO catalog. One upper at $43.98, two lower at $30.57 and two throttle gaskets at $18.47. Buy only the joints opened.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/oem-2013-nissan-370z-intake_manifold_gasket.html">NissanPartsDeal ↗</a><select aria-label="Status for Intake manifold and throttle body gaskets"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="6" data-kind="Listed">
+<label><input type="checkbox" value="17619"  ><span>OEM primary timing chain</span><b>$176.19</b></label>
+<div class="spec"><div><em>Listed</em> <code>13028-JK20A</code></div>
+<p>One main chain. Compare the complete timing kit before buying individual parts.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/cylinder-block-and-oil-pan/nissan/oem-vq-hrvhr-main-timing-chain-p-8213.html">Z1 #8213 ↗</a><select aria-label="Status for OEM primary timing chain"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="7" data-kind="Listed">
+<label><input type="checkbox" value="22180"  ><span>OEM secondary chains ×2</span><b>$221.80</b></label>
+<div class="spec"><div><em>Listed</em> <code>13028-JK20B ×2</code></div>
+<p>Two short chains at $110.90 each. Both are in the timing kit.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/camshaft-and-valve-mechanism/nissan/oem-vq-short-cam-timing-chain-p-5898.html">Z1 #5898 ↗</a><select aria-label="Status for OEM secondary chains ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="8" data-kind="Listed">
+<label><input type="checkbox" value="27649"  ><span>OEM timing chain tensioners</span><b>$276.49</b></label>
+<div class="spec"><div><em>Listed</em> <code>13070-1MR0A · 13070-JK21B · 13070-JK21C</code></div>
+<p>Main $90.03 plus two at $93.23. Compare Z1’s package starting at $485.04 (regular $606.30). It includes all three chains, the main tensioner and guides. Check the optional cam tensioners.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/parts-list/2012-nissan-370z/engine_mechanical/camshaft_valve_mechanism.html">NissanPartsDeal · Diagram ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/camshaft-and-valve-mechanism/nissan/oem-vq37vhr-timing-kit-p-12470.html">Z1 #12470 · Timing kit ↗</a><select aria-label="Status for OEM timing chain tensioners"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="9" data-kind="Listed">
+<label><input type="checkbox" value="11193"  ><span>OEM timing guides</span><b>$111.93</b></label>
+<div class="spec"><div><em>Listed</em> <code>13091-JK20A · 13085-JK20A · 13085-EY00A</code></div>
+<p>Three individual guides at $61.70, $27.43 and $22.80. Skip these if buying the timing kit.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/parts-list/2012-nissan-370z/engine_mechanical/camshaft_valve_mechanism.html">NissanPartsDeal · Diagram ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/camshaft-and-valve-mechanism/nissan/oem-vq37vhr-timing-kit-p-12470.html">Z1 #12470 · Timing kit ↗</a><select aria-label="Status for OEM timing guides"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="10" data-kind="Starting price">
+<label><input type="checkbox" value="75356"  ><span>OEM valve covers · both banks</span><b>$753.56</b></label>
+<div class="spec"><div><em>Starting price</em> <code>13264-EY01C RH · 13264-EY01E LH</code></div>
+<p>Two at the displayed $376.78 each. Confirm both side prices. The driver’s cover includes a PCV valve. The $843.47 service kit also includes both gaskets and tube seals.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/cylinder-head-and-valve-cover/nissan/oem-370z-g37-q50-q60-valve-cover-vq37vhr-p-10830.html">Z1 #10830 · Covers ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/cylinder-head-and-valve-cover/assembled-by-z1-motorsports/oem-370z-g37-q50-q60-vq37vhr-valve-cover-and-gasket-kit-p-25174.html">Z1 #25174 · Service kit ↗</a><select aria-label="Status for OEM valve covers · both banks"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="11" data-kind="Starting price">
+<label><input type="checkbox" value="3482"  ><span>Valve cover gaskets</span><b>$34.82</b></label>
+<div class="spec"><div><em>Starting price</em> <code>13270-EY01A RH · 13270-EY01B LH</code></div>
+<p>One per side at $17.41. Skip if buying the cover service kit. Spark tube seals are separate here.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/cylinder-head-and-valve-cover/nissan/oem-370z-g37-q50-q60-valve-cover-gasket-vq37vhr-p-8879.html">Z1 #8879 ↗</a><select aria-label="Status for Valve cover gaskets"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="12" data-kind="Estimate">
+<label><input type="checkbox" value="15000"  ><span>PCV and breather hoses</span><b>$150.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>11826-EY09D LH · 11823-EY09D RH</code></div>
+<p>Z1 lists the breather hoses from $44.68 each. Check both banks and the front PCV hoses before ordering a full set.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/crankcase-ventilation-pcv/nissan/oem-370z-g37-q50-q60-pcv-breather-hose-vq37vhr-p-15346.html">Z1 #15346 ↗</a><select aria-label="Status for PCV and breather hoses"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="13" data-kind="Listed">
+<label><input type="checkbox" value="7953"  ><span>Gates or OEM accessory belt</span><b>$79.53</b></label>
+<div class="spec"><div><em>Listed</em> <code>11720-EY00B</code></div>
+<p>Nissan belt for the VQ37VHR. Check the belt kit before ordering pulleys separately.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/fan-ac-and-power-steering-belt/nissan/oem-370z-g37-vq37-serpentine-drive-belt-p-5835.html">Z1 #5835 ↗</a><select aria-label="Status for Gates or OEM accessory belt"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="14" data-kind="Listed">
+<label><input type="checkbox" value="23360"  ><span>OEM belt tensioner</span><b>$233.60</b></label>
+<div class="spec"><div><em>Listed</em> <code>11955-1EA0D</code></div>
+<p>Nissan tensioner assembly. The tensioner bolt is separate.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/fan-ac-and-power-steering-belt/nissan/oem-vq37vhr-belt-tensioner-assembly-p-10929.html">Z1 #10929 ↗</a><select aria-label="Status for OEM belt tensioner"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="15" data-kind="Estimate">
+<label><input type="checkbox" value="15000"  ><span>OEM idler pulleys</span><b>$150.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>11925-EY00A · 11925-JK20D</code></div>
+<p>2013 smooth pulley uses the early bolt. Check the number of smooth and grooved pulleys before pricing a set.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/fan-ac-and-power-steering-belt/nissan/oem-370z-g37-q50-q60-vq37vhr-smooth-idler-pulley-p-10926.html">Z1 #10926 · Smooth ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/fan-ac-and-power-steering-belt/nissan/oem-370z-g37-q50-q60-grooved-idler-pulley-p-10927.html">Z1 #10927 · Grooved ↗</a><select aria-label="Status for OEM idler pulleys"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>02</small>Cooling and oil pressure<strong>$1,625</strong></summary><p>We saw about 222°F on the highway. For this street build we’re considering a 19-row cooler. The 25-row option in the original plan can wait until we have more temperature readings.</p>
-<label><input type="checkbox" value="325" data-first><span>Oil pressure gauge, sender and mount</span><b>$325</b></label>
-<label><input type="checkbox" value="550" data-first><span>Z1 thermostatic oil cooler · 19-row</span><b>$550</b></label>
-<label><input type="checkbox" value="35" data-first><span>Aluminum heater hose connector</span><b>$35</b></label>
-<label><input type="checkbox" value="450" ><span>Koyorad aluminum radiator</span><b>$450</b></label>
-<label><input type="checkbox" value="120" ><span>Black silicone radiator hoses</span><b>$120</b></label>
-<label><input type="checkbox" value="100" ><span>Heater hose kit</span><b>$100</b></label>
-<label><input type="checkbox" value="25" ><span>OEM radiator cap</span><b>$25</b></label>
-<label><input type="checkbox" value="20" ><span>Magnetic drain plug</span><b>$20</b></label>
+<details><summary><small>02</small>Cooling and oil pressure<strong></strong></summary><p>We saw about 222°F on the highway. For this street build we’re considering a 19-row cooler. The 25-row option in the original plan can wait until we have more temperature readings.</p>
+<article class="part" data-id="16" data-kind="Estimate">
+<label><input type="checkbox" value="32500" data-first ><span>Oil pressure gauge, sender and mount</span><b>$325.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>AutoMeter Z Series</code></div>
+<p>Electric gauge with sender listed at $124.57. Allow for the correct pressure port adapter, wiring and a mount.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/series/autometer/series-oil-pressure-gauge-electric-p-1824.html">Z1 #1824 ↗</a><select aria-label="Status for Oil pressure gauge, sender and mount"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="17" data-kind="Estimate">
+<label><input type="checkbox" value="55000" data-first ><span>Z1 thermostatic oil cooler · 19-row</span><b>$550.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Z1 shows $399.99 on sale, usually $449.99, before options. Confirm 19 rows, thermostatic plate and clearance with our factory cooler. Keeping the allowance for now.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-oil-cooler-kit-p-4135.html">Z1 #4135 ↗</a><select aria-label="Status for Z1 thermostatic oil cooler · 19-row"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="18" data-kind="Sale">
+<label><input type="checkbox" value="2799" data-first ><span>Aluminum heater hose connector</span><b>$27.99</b></label>
+<div class="spec"><div><em>Sale</em> <s>$34.99</s> </div>
+<p>Z1 aluminum bleeder replaces the heater hose union. Check whether the hose package already includes it.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-aluminum-coolant-bleeder-port-heater-hose-p-11190.html">Z1 #11190 ↗</a><select aria-label="Status for Aluminum heater hose connector"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="19" data-kind="Estimate">
+<label><input type="checkbox" value="45000"  ><span>Koyorad aluminum radiator</span><b>$450.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Keep the original if it tests well. Confirm the exact Koyorad model and A/C condenser fit before ordering.</p><div class="order"><select aria-label="Status for Koyorad aluminum radiator"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="20" data-kind="Starting price">
+<label><input type="checkbox" value="7999"  ><span>Black silicone radiator hoses</span><b>$79.99</b></label>
+<div class="spec"><div><em>Starting price</em> <s>$129.99</s> </div>
+<p>Z1 radiator hose set, 2009–20. Choose black and confirm clamp options.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-silicone-radiator-hose-set-p-3716.html">Z1 #3716 ↗</a><select aria-label="Status for Black silicone radiator hoses"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="21" data-kind="Starting price">
+<label><input type="checkbox" value="4479"  ><span>Heater hose kit</span><b>$44.79</b></label>
+<div class="spec"><div><em>Starting price</em> <s>$55.99</s> </div>
+<p>Z1 heater core hose set for the Z34. Check connector options.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-silicone-heater-hose-set-p-5202.html">Z1 #5202 ↗</a><select aria-label="Status for Heater hose kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="22" data-kind="Starting price">
+<label><input type="checkbox" value="2626"  ><span>OEM radiator cap</span><b>$26.26</b></label>
+<div class="spec"><div><em>Starting price</em> <code>21430-C991A</code></div>
+<p>Select the late 2012+ water outlet cap. The pressurized reservoir has a different cap.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/radiator-shroud-and-fitting/nissan/oem-370z-radiator-water-outlet-cap-p-13210.html">Z1 #13210 ↗</a><select aria-label="Status for OEM radiator cap"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="23" data-kind="Sale">
+<label><input type="checkbox" value="1389"  ><span>Magnetic drain plug</span><b>$13.89</b></label>
+<div class="spec"><div><em>Sale</em> <s>$22.99</s> </div>
+<p>Z1 stainless plug includes a new washer.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/performance-parts/z1-motorsports/z1-stainless-steel-magnetic-oil-drain-plug-p-52535.html">Z1 #52535 ↗</a><select aria-label="Status for Magnetic drain plug"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>03</small>Intake, exhaust and tune<strong>$6,180</strong></summary><p>The Z1 drop-ins are already in. Check both cats and all four sensors before buying replacements. We’ll get a baseline on the dyno and tune once the hardware is settled.</p>
-<label><input type="checkbox" value="650" ><span>Stillen Gen 3 cold air intakes</span><b>$650</b></label>
-<label><input type="checkbox" value="1800" ><span>Emissions-compliant catalytic converters ×2</span><b>$1,800</b></label>
-<label><input type="checkbox" value="350" ><span>Denso or NTK upstream A/F sensors ×2</span><b>$350</b></label>
-<label><input type="checkbox" value="250" ><span>Denso or NTK downstream O₂ sensors ×2</span><b>$250</b></label>
-<label><input type="checkbox" value="150" ><span>Exhaust gaskets and hardware</span><b>$150</b></label>
-<label><input type="checkbox" value="1800" ><span>Fast Intentions resonated cat-back</span><b>$1,800</b></label>
-<label><input type="checkbox" value="80" ><span>Exhaust hangers</span><b>$80</b></label>
-<label><input type="checkbox" value="1100" ><span>Custom EcuTek dyno tune</span><b>$1,100</b></label>
+<details><summary><small>03</small>Intake, exhaust and tune<strong></strong></summary><p>The Z1 drop-ins are already in. Check both cats and all four sensors before buying replacements. We’ll get a baseline on the dyno and tune once the hardware is settled.</p>
+<article class="part" data-id="24" data-kind="Sale">
+<label><input type="checkbox" value="60769"  ><span>Stillen Gen 3 cold air intakes</span><b>$607.69</b></label>
+<div class="spec"><div><em>Sale</em> <s>$674.77</s> <code>STILLEN 402852</code></div>
+<p>Oiled filters. STILLEN flags a minor modification for the NISMO and shows mixed availability. Check stock first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://stillen.com/products/2009-2019-nissan-370z-air-intake-gen-3-dual-hi-flow-ultra-long-tube-z34-oil-filter-402852">STILLEN ↗</a><select aria-label="Status for Stillen Gen 3 cold air intakes"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="25" data-kind="Estimate">
+<label><input type="checkbox" value="180000"  ><span>Emissions-compliant catalytic converters ×2</span><b>$1,800.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Check catalyst performance and underhood emissions label before matching both banks. Get an updated parts-only quote.</p><div class="order"><select aria-label="Status for Emissions-compliant catalytic converters ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="26" data-kind="Estimate">
+<label><input type="checkbox" value="35000"  ><span>Denso or NTK upstream A/F sensors ×2</span><b>$350.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>Nissan reference 22693-1PM0A</code></div>
+<p>Nissan lists $260.57 for one NISMO A/F sensor. Our allowance covers aftermarket parts. Confirm bank, connector and OEM cross-reference first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/oem-2013-nissan-370z-oxygen_sensor.html">NissanPartsDeal ↗</a><select aria-label="Status for Denso or NTK upstream A/F sensors ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="27" data-kind="Estimate">
+<label><input type="checkbox" value="25000"  ><span>Denso or NTK downstream O₂ sensors ×2</span><b>$250.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>Nissan reference 226A0-1KC0A</code></div>
+<p>One Nissan rear sensor lists for $246.34. Check the Denso or NTK cross-reference for both banks before buying.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/oem-2013-nissan-370z-oxygen_sensor.html">NissanPartsDeal ↗</a><select aria-label="Status for Denso or NTK downstream O₂ sensors ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="28" data-kind="Estimate">
+<label><input type="checkbox" value="15000"  ><span>Exhaust gaskets and hardware</span><b>$150.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Match flange sizes to the final exhaust. Check what ships with the cats and cat-back first.</p><div class="order"><select aria-label="Status for Exhaust gaskets and hardware"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="29" data-kind="Estimate">
+<label><input type="checkbox" value="180000"  ><span>Fast Intentions resonated cat-back</span><b>$1,800.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Fast Intentions lists $1,599–$2,449 across configurations. Confirm the resonated price and V1 NISMO tip position.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://fastintentions.com/product/nissan-370z-exhaust/">Fast Intentions ↗</a><select aria-label="Status for Fast Intentions resonated cat-back"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="30" data-kind="Estimate">
+<label><input type="checkbox" value="8000"  ><span>Exhaust hangers</span><b>$80.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>20722-AF400 · 20651-AA000</code></div>
+<p>The catalog shows several hanger positions. Inspect the existing rubber and match each mount to the exhaust.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/oem-2013-nissan-370z-exhaust_hanger.html">NissanPartsDeal ↗</a><select aria-label="Status for Exhaust hangers"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="31" data-kind="Estimate">
+<label><input type="checkbox" value="110000"  ><span>Custom EcuTek dyno tune</span><b>$1,100.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Request a quote including the EcuTek license, baseline and final dyno pulls.</p><div class="order"><select aria-label="Status for Custom EcuTek dyno tune"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>04</small>Six-speed and clutch<strong>$2,375</strong></summary><p>Keep the pedal comfortable in traffic. When the transmission comes out, check what’s already in the clutch and CSC kits before buying the smaller pieces.</p>
-<label><input type="checkbox" value="130" data-first><span>Z1 M-Spec shift knob kit · Fairlady style</span><b>$130</b></label>
-<label><input type="checkbox" value="550" ><span>Z1 V2 CSC elimination kit</span><b>$550</b></label>
-<label><input type="checkbox" value="1100" ><span>Z1 street clutch and flywheel kit</span><b>$1,100</b></label>
-<label><input type="checkbox" value="150" ><span>OEM clutch master cylinder</span><b>$150</b></label>
-<label><input type="checkbox" value="50" ><span>Stainless clutch line</span><b>$50</b></label>
-<label><input type="checkbox" value="20" ><span>Pilot bushing</span><b>$20</b></label>
-<label><input type="checkbox" value="60" ><span>Rear main seal</span><b>$60</b></label>
-<label><input type="checkbox" value="60" ><span>Flywheel hardware</span><b>$60</b></label>
-<label><input type="checkbox" value="180" ><span>Transmission mount</span><b>$180</b></label>
-<label><input type="checkbox" value="75" ><span>Shifter bushings</span><b>$75</b></label>
+<details><summary><small>04</small>Six-speed and clutch<strong></strong></summary><p>Keep the pedal comfortable in traffic. When the transmission comes out, check what’s already in the clutch and CSC kits before buying the smaller pieces.</p>
+<article class="part" data-id="32" data-kind="Starting price">
+<label><input type="checkbox" value="7499" data-first ><span>Z1 M-Spec shift knob kit · Fairlady style</span><b>$74.99</b></label>
+<div class="spec"><div><em>Starting price</em> <s>$99.99</s> </div>
+<p>Z1 M-Spec fits the Z34 manual. Confirm Fairlady finisher and color at checkout.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-spec-shift-knob-kit-p-8888.html">Z1 #8888 ↗</a><select aria-label="Status for Z1 M-Spec shift knob kit · Fairlady style"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="33" data-kind="Starting price">
+<label><input type="checkbox" value="69999"  ><span>Z1 V2 CSC elimination kit</span><b>$699.99</b></label>
+<div class="spec"><div><em>Starting price</em> </div>
+<p>Z1 V2 for the 370Z 6MT. Check clutch stack height and kit options. Skip the CSC add-on on the clutch page if ordering here.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/transmission/z1-motorsports/z1-370z-g37-v2-csc-elimination-kit-p-54892.html">Z1 #54892 ↗</a><select aria-label="Status for Z1 V2 CSC elimination kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="34" data-kind="Starting price">
+<label><input type="checkbox" value="64999"  ><span>Z1 street clutch and flywheel kit</span><b>$649.99</b></label>
+<div class="spec"><div><em>Starting price</em> <s>$849.99</s> </div>
+<p>Z1 base package includes a clutch, lightweight flywheel and stainless line. Confirm the street disc and flywheel options. CSC is optional.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-clutch-and-flywheel-kit-p-5170.html">Z1 #5170 ↗</a><select aria-label="Status for Z1 street clutch and flywheel kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="35" data-kind="Listed">
+<label><input type="checkbox" value="18951"  ><span>OEM clutch master cylinder</span><b>$189.51</b></label>
+<div class="spec"><div><em>Listed</em> <code>30610-JK00B</code></div>
+<p>Nissan 370Z manual transmission master cylinder.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/clutch-master-cylinder/nissan/oem-370z-clutch-master-cylinder-p-7397.html">Z1 #7397 ↗</a><select aria-label="Status for OEM clutch master cylinder"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="36" data-kind="Sale">
+<label><input type="checkbox" value="2890"  ><span>Stainless clutch line</span><b>$28.90</b></label>
+<div class="spec"><div><em>Sale</em> <s>$34.00</s> </div>
+<p>Z1 stainless clutch line. Already supplied with the clutch package.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-stainless-steel-clutch-line-p-4691.html">Z1 #4691 ↗</a><select aria-label="Status for Stainless clutch line"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="37" data-kind="Listed">
+<label><input type="checkbox" value="845"  ><span>Pilot bushing</span><b>$8.45</b></label>
+<div class="spec"><div><em>Listed</em> <code>32202-B950A</code></div>
+<p>2013 NISMO pilot bushing. Check the clutch package first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/oem-2013-nissan-370z-pilot_bearing.html">NissanPartsDeal ↗</a><select aria-label="Status for Pilot bushing"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="38" data-kind="Listed">
+<label><input type="checkbox" value="4026"  ><span>Rear main seal</span><b>$40.26</b></label>
+<div class="spec"><div><em>Listed</em> <code>12279-3TS0A</code></div>
+<p>Rear crank seal listed for May 2012 through June 2014 production. Check the build date and inspect for leaks first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/parts-list/2013-nissan-370z/engine_mechanical/cylinder_block_oil_pan.html">NissanPartsDeal ↗</a><select aria-label="Status for Rear main seal"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="39" data-kind="Listed">
+<label><input type="checkbox" value="3488"  ><span>Flywheel hardware</span><b>$34.88</b></label>
+<div class="spec"><div><em>Listed</em> <code>12315-8J100 ×8</code></div>
+<p>Eight at $4.36 for the factory flywheel. Check the hardware requirement on the replacement flywheel.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/piston-crankshaft-and-flywheel/nissan/oem-vq-manual-transmission-flywheel-bolt-p-6273.html">Z1 #6273 ↗</a><select aria-label="Status for Flywheel hardware"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="40" data-kind="Sale">
+<label><input type="checkbox" value="19599"  ><span>Transmission mount</span><b>$195.99</b></label>
+<div class="spec"><div><em>Sale</em> <s>$229.99</s> </div>
+<p>Z1 urethane mount for the rear-drive Z34. Expect more vibration than factory rubber.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-urethane-transmission-mount-p-6580.html">Z1 #6580 ↗</a><select aria-label="Status for Transmission mount"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="41" data-kind="Starting price">
+<label><input type="checkbox" value="2299"  ><span>Shifter bushings</span><b>$22.99</b></label>
+<div class="spec"><div><em>Starting price</em> </div>
+<p>Z1 solid shifter support bracket bushings for the factory 6MT bracket. Expect more vibration. Confirm included options.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-solid-shifter-support-bracket-bushings-p-26542.html">Z1 #26542 ↗</a><select aria-label="Status for Shifter bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>05</small>Differential and mounts<strong>$2,730</strong></summary><p>Keep the factory gearing for highway drives. Check the bushings first. A helical limited-slip differential is a someday upgrade.</p>
-<label><input type="checkbox" value="150" ><span>Differential bushings</span><b>$150</b></label>
-<label><input type="checkbox" value="350" ><span>Finned differential cover</span><b>$350</b></label>
-<label><input type="checkbox" value="80" ><span>Differential seals</span><b>$80</b></label>
-<label><input type="checkbox" value="1500" ><span>Helical limited-slip differential</span><b>$1,500</b></label>
-<label><input type="checkbox" value="250" ><span>Differential installation kit</span><b>$250</b></label>
-<label><input type="checkbox" value="400" ><span>Street engine mounts</span><b>$400</b></label>
+<details><summary><small>05</small>Differential and mounts<strong></strong></summary><p>Keep the factory gearing for highway drives. Check the bushings first. A helical limited-slip differential is a someday upgrade.</p>
+<article class="part" data-id="42" data-kind="Estimate">
+<label><input type="checkbox" value="15000"  ><span>Differential bushings</span><b>$150.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Confirm a complete front and rear bushing set for the differential carrier.</p><div class="order"><select aria-label="Status for Differential bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="43" data-kind="Sale">
+<label><input type="checkbox" value="20999"  ><span>Finned differential cover</span><b>$209.99</b></label>
+<div class="spec"><div><em>Sale</em> <s>$249.99</s> </div>
+<p>Z1 cover includes the vent, mounting stud and port plug. Reuse the drain and fill plugs.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-high-capacity-differential-cover-kit-p-8876.html">Z1 #8876 ↗</a><select aria-label="Status for Finned differential cover"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="44" data-kind="Listed">
+<label><input type="checkbox" value="2392"  ><span>Differential seals</span><b>$23.92</b></label>
+<div class="spec"><div><em>Listed</em> <code>38342-P9010 ×2</code></div>
+<p>Two output shaft seals at $11.96 each. Check the LSD bearing package for included seals.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/rear-differential/nissan/oem-differential-side-seal-output-shaft-seal-p-6948.html">Z1 #6948 ↗</a><select aria-label="Status for Differential seals"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="45" data-kind="Starting price">
+<label><input type="checkbox" value="239999"  ><span>Helical limited-slip differential</span><b>$2,399.99</b></label>
+<div class="spec"><div><em>Starting price</em> </div>
+<p>Quaife base price. Factory VLSD cars need the correct stub shaft arrangement. Confirm the differential before buying bearings or seals.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/differential-upgrades/quaife/quaife-limited-slip-differential-lsd-p-2397.html">Z1 #2397 ↗</a><select aria-label="Status for Helical limited-slip differential"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="46" data-kind="Estimate">
+<label><input type="checkbox" value="25000"  ><span>Differential installation kit</span><b>$250.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Get a differential shop quote for bearings, shims and any required shafts. Avoid duplicate side seals. Side bearings run $79.99 each (38440-0C000 ×2).</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/rear-differential/nissan/oem-differential-side-bearing-r200-p-3173.html">Z1 #3173 ↗</a><select aria-label="Status for Differential installation kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="47" data-kind="Sale">
+<label><input type="checkbox" value="22499"  ><span>Street engine mounts</span><b>$224.99</b></label>
+<div class="spec"><div><em>Sale</em> <s>$249.99</s> </div>
+<p>Z1 urethane motor mounts, preassembled pair. Check cabin vibration expectations before replacing healthy rubber.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370zg37q50q60r35-urethane-motor-mounts-p-5587.html">Z1 #5587 ↗</a><select aria-label="Status for Street engine mounts"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>06</small>Suspension and steering<strong>$3,800</strong></summary><p>The Z feels good on the highway. Around town, every rough patch comes through. Check for play and worn rubber before buying arms, then match the rear setup to the air suspension.</p>
-<label><input type="checkbox" value="650" ><span>Adjustable front upper arms ×2</span><b>$650</b></label>
-<label><input type="checkbox" value="700" ><span>Front lower arms ×2</span><b>$700</b></label>
-<label><input type="checkbox" value="500" ><span>Front compression arms ×2</span><b>$500</b></label>
-<label><input type="checkbox" value="300" ><span>Inner and outer tie rods</span><b>$300</b></label>
-<label><input type="checkbox" value="100" ><span>Steering rack bushings</span><b>$100</b></label>
-<label><input type="checkbox" value="50" ><span>Front sway bar bushings</span><b>$50</b></label>
-<label><input type="checkbox" value="50" ><span>Rear sway bar bushings</span><b>$50</b></label>
-<label><input type="checkbox" value="300" ><span>Front and rear end links</span><b>$300</b></label>
-<label><input type="checkbox" value="350" ><span>Adjustable rear camber arms</span><b>$350</b></label>
-<label><input type="checkbox" value="350" ><span>Adjustable rear toe arms</span><b>$350</b></label>
-<label><input type="checkbox" value="300" ><span>Rear traction arms</span><b>$300</b></label>
-<label><input type="checkbox" value="150" ><span>Alignment hardware</span><b>$150</b></label>
+<details><summary><small>06</small>Suspension and steering<strong></strong></summary><p>The Z feels good on the highway. Around town, every rough patch comes through. Check for play and worn rubber before buying arms, then match the rear setup to the air suspension.</p>
+<article class="part" data-id="48" data-kind="Starting price">
+<label><input type="checkbox" value="59399"  ><span>Adjustable front upper arms ×2</span><b>$593.99</b></label>
+<div class="spec"><div><em>Starting price</em> <s>$659.99</s> </div>
+<p>Z1 forged front uppers for the Z34. Confirm the street version and pair pricing.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/all-sale-items/z1-motorsports/z1-370z-g37-forged-front-upper-control-arms-p-47498.html">Z1 #47498 ↗</a><select aria-label="Status for Adjustable front upper arms ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="49" data-kind="Starting price">
+<label><input type="checkbox" value="73812"  ><span>Front lower arms ×2</span><b>$738.12</b></label>
+<div class="spec"><div><em>Starting price</em> <code>54500-1EA3B RH · 54501-1EA3B LH</code></div>
+<p>2009–14 NISMO only. Two at the displayed $369.06 each. Confirm the side prices. Ball joints come in the arms.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-suspension/nissan/oem-370z-front-lower-control-arm-assembly-nismo-p-26574.html">Z1 #26574 ↗</a><select aria-label="Status for Front lower arms ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="50" data-kind="Hold">
+<label><input type="checkbox" value="0"  disabled><span>Front compression arms ×2</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> </div>
+<p>Hold off. We haven’t identified a separate compression arm for this Z34. Check the NISMO lower arm diagram before budgeting twice.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-suspension/nissan/oem-370z-front-lower-control-arm-assembly-nismo-p-26574.html">Z1 #26574 ↗</a><select aria-label="Status for Front compression arms ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="51" data-kind="Starting price">
+<label><input type="checkbox" value="36214"  ><span>Inner and outer tie rods</span><b>$362.14</b></label>
+<div class="spec"><div><em>Starting price</em> </div>
+<p>Two inner assemblies at $85.98 and two outer ends at $95.09. Confirm left and right options.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/power-steering-rack/nissan/oem-370z-front-inner-tie-rod-kit-p-10127.html">Z1 #10127 · Inner ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/power-steering-rack/nissan/oem-370z-g37-outer-tie-rod-end-p-10128.html">Z1 #10128 · Outer ↗</a><select aria-label="Status for Inner and outer tie rods"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="52" data-kind="Sale">
+<label><input type="checkbox" value="7999"  ><span>Steering rack bushings</span><b>$79.99</b></label>
+<div class="spec"><div><em>Sale</em> <s>$99.99</s> </div>
+<p>Z1 solid bushings. Consider steering feel and road vibration before committing.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/all-sale-items/z1-motorsports/z1-370z-g37-solid-steering-rack-bushings-p-60985.html">Z1 #60985 ↗</a><select aria-label="Status for Steering rack bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="53" data-kind="Estimate">
+<label><input type="checkbox" value="5000"  ><span>Front sway bar bushings</span><b>$50.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>E4613-1A30C</code></div>
+<p>2009–14 NISMO grade. Confirm the variant price and bar diameter. The standard coupe uses different bushings.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-suspension/nissan/oem-370z-front-sway-bar-bushing-p-10588.html">Z1 #10588 ↗</a><select aria-label="Status for Front sway bar bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="54" data-kind="Estimate">
+<label><input type="checkbox" value="5000"  ><span>Rear sway bar bushings</span><b>$50.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>The 2013 catalog shows multiple rear bushing variants. Match the bar diameter and NISMO grade before ordering two.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/parts-list/2013-nissan-370z/axle_suspension/rear_suspension.html">NissanPartsDeal ↗</a><select aria-label="Status for Rear sway bar bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="55" data-kind="Starting price">
+<label><input type="checkbox" value="20608"  ><span>Front and rear end links</span><b>$206.08</b></label>
+<div class="spec"><div><em>Starting price</em> <code>54618-JK05B / 54668-JK05B · 54618-EG03A / 54668-EG03B</code></div>
+<p>Front pair at $67.96 each plus rear pair at $35.08 each. Check both side selections.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-suspension/nissan/oem-370z-g37-rwd-front-sway-bar-end-link-p-5582.html">Z1 #5582 · Front ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/rear-suspension/nissan/oem-370z-rear-sway-bar-end-link-p-9263.html">Z1 #9263 · Rear ↗</a><select aria-label="Status for Front and rear end links"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="56" data-kind="Starting price">
+<label><input type="checkbox" value="21999"  ><span>Adjustable rear camber arms</span><b>$219.99</b></label>
+<div class="spec"><div><em>Starting price</em> </div>
+<p>Z1 adjustable rear camber arms. Check the street version and optional hardware.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-adjustable-rear-camber-arms-p-10766.html">Z1 #10766 ↗</a><select aria-label="Status for Adjustable rear camber arms"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="57" data-kind="Hold">
+<label><input type="checkbox" value="0"  disabled><span>Adjustable rear toe arms</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> </div>
+<p>Z1’s $252.99 toe arms replace the spring bucket and require true rear coilovers. Excluded for our factory layout and planned separate air springs.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-adjustable-rear-toe-arms-p-12182.html">Z1 #12182 ↗</a><select aria-label="Status for Adjustable rear toe arms"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="58" data-kind="Listed">
+<label><input type="checkbox" value="35900"  ><span>Rear traction arms</span><b>$359.00</b></label>
+<div class="spec"><div><em>Listed</em> </div>
+<p>SPL titanium rear traction links sold as a pair. Consider the ride tradeoff of spherical bearings.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/suspension/spl/spl-titanium-rear-traction-links-370z-g37-p-4861.html">Z1 #4861 ↗</a><select aria-label="Status for Rear traction arms"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="59" data-kind="Estimate">
+<label><input type="checkbox" value="15000"  ><span>Alignment hardware</span><b>$150.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Z1 eccentric bolts are $27.99 per kit (regular $34.99). One or two kits depending on arm choice. Check alignment range and other hardware with the shop.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/components/z1-motorsports/z1-rear-toe-camber-eccentric-bolts-p-58876.html">Z1 #58876 ↗</a><select aria-label="Status for Alignment hardware"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>07</small>Air suspension<strong>$6,100</strong></summary><p>Low when parked, NISMO height on the road and a little extra clearance for that driveway. Work out the tank layout around the Kicker L7S before ordering a complete kit.</p>
-<label><input type="checkbox" value="2500" ><span>Air Lift Performance front and rear suspension</span><b>$2,500</b></label>
-<label><input type="checkbox" value="2300" ><span>Air Lift 3H management</span><b>$2,300</b></label>
-<label><input type="checkbox" value="800" ><span>Compressor, tank and accessories</span><b>$800</b></label>
-<label><input type="checkbox" value="500" ><span>Custom hatch installation materials</span><b>$500</b></label>
+<details><summary><small>07</small>Air suspension<strong></strong></summary><p>Low when parked, NISMO height on the road and a little extra clearance for that driveway. Work out the tank layout around the Kicker L7S before ordering a complete kit.</p>
+<article class="part" data-id="60" data-kind="Listed">
+<label><input type="checkbox" value="218398"  ><span>Air Lift Performance front and rear suspension</span><b>$2,183.98</b></label>
+<div class="spec"><div><em>Listed</em> <code>Air Lift 76010 front · 76510 rear</code></div>
+<p>Air Lift lists both kits for 2013. Front $1,112.99 plus rear $1,070.99. Confirm wheel clearance and management separately.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.airliftperformance.com/product/76010">Air Lift · Front ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.airliftperformance.com/product/76510">Air Lift · Rear ↗</a><select aria-label="Status for Air Lift Performance front and rear suspension"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="61" data-kind="Estimate">
+<label><input type="checkbox" value="230000"  ><span>Air Lift 3H management</span><b>$2,300.00</b></label>
+<div class="spec"><div><em>Estimate</em> <code>Air Lift 27695</code></div>
+<p>3H with height sensors and 3/8-inch airline. Confirm availability and price. Tank and compressor are separate.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.airliftperformance.com/product/27695">Air Lift ↗</a><select aria-label="Status for Air Lift 3H management"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="62" data-kind="Estimate">
+<label><input type="checkbox" value="80000"  ><span>Compressor, tank and accessories</span><b>$800.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Check what the management package includes before buying a tank, plumbing or compressors.</p><div class="order"><select aria-label="Status for Compressor, tank and accessories"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="63" data-kind="Estimate">
+<label><input type="checkbox" value="50000"  ><span>Custom hatch installation materials</span><b>$500.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Measure the hatch around the Kicker L7S and amp before cutting panels.</p><div class="order"><select aria-label="Status for Custom hatch installation materials"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>08</small>Brakes, wheels and tires<strong>$3,450</strong></summary><p>The Z1 Ceramic Street pads are in and feeling good. We could coat the factory RAYS white or go with the six-spokes in the render. Only refinishing is priced here.</p>
-<label><input type="checkbox" value="400" ><span>Front rotors</span><b>$400</b></label>
-<label><input type="checkbox" value="300" ><span>Rear rotors</span><b>$300</b></label>
-<label><input type="checkbox" value="150" ><span>Stainless brake lines</span><b>$150</b></label>
-<label><input type="checkbox" value="150" ><span>Akebono caliper rebuild kits</span><b>$150</b></label>
-<label><input type="checkbox" value="400" ><span>Caliper refinishing</span><b>$400</b></label>
-<label><input type="checkbox" value="700" ><span>White powder coat · factory RAYS</span><b>$700</b></label>
-<label><input type="checkbox" value="150" ><span>Lug nuts</span><b>$150</b></label>
-<label><input type="checkbox" value="1200" ><span>Continental DWS06 Plus · 245/40R19 front and 285/35R19 rear</span><b>$1,200</b></label>
+<details><summary><small>08</small>Brakes, wheels and tires<strong></strong></summary><p>The Z1 Ceramic Street pads are in and feeling good. We could coat the factory RAYS white or go with the six-spokes in the render. Only refinishing is priced here.</p>
+<article class="part" data-id="64" data-kind="Listed">
+<label><input type="checkbox" value="15884"  ><span>Front rotors</span><b>$158.84</b></label>
+<div class="spec"><div><em>Listed</em> </div>
+<p>Nissan Value Advantage Sport front rotors. Two at $79.42 for the Akebono brakes.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/brake-rotors/nissan-value-advantage/nva-sport-front-brake-rotor-p-11802.html">Z1 #11802 ↗</a><select aria-label="Status for Front rotors"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="65" data-kind="Listed">
+<label><input type="checkbox" value="19334"  ><span>Rear rotors</span><b>$193.34</b></label>
+<div class="spec"><div><em>Listed</em> <code>43206-JL00A ×2</code></div>
+<p>OEM Akebono rear rotors. Two at $96.67.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/brake-rotors/nissan/oem-370z-g37-sport-rear-rotor-p-3353.html">Z1 #3353 ↗</a><select aria-label="Status for Rear rotors"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="66" data-kind="Sale">
+<label><input type="checkbox" value="9899"  ><span>Stainless brake lines</span><b>$98.99</b></label>
+<div class="spec"><div><em>Sale</em> <s>$109.99</s> </div>
+<p>Z1 stainless lines include hardware for the Akebono setup.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-stainless-steel-brake-lines-p-7283.html">Z1 #7283 ↗</a><select aria-label="Status for Stainless brake lines"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="67" data-kind="Listed">
+<label><input type="checkbox" value="19526"  ><span>Akebono caliper rebuild kits</span><b>$195.26</b></label>
+<div class="spec"><div><em>Listed</em> <code>D1ABM-JL00A front · D4ABM-JL00A rear</code></div>
+<p>Akebono front $102.68 and rear $92.58. Z1 lists one kit per axle. Confirm contents before ordering. Caliper half seals are separate.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/front-brake-system/nissan/oem-akebono-sport-front-brake-caliper-rebuild-kit-p-13763.html">Z1 #13763 · Front ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/rear-brake-system/nissan/oem-akebono-sport-rear-brake-caliper-rebuild-kit-p-13765.html">Z1 #13765 · Rear ↗</a><select aria-label="Status for Akebono caliper rebuild kits"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="68" data-kind="Estimate">
+<label><input type="checkbox" value="40000"  ><span>Caliper refinishing</span><b>$400.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Get a local quote for all four calipers and confirm what disassembly costs.</p><div class="order"><select aria-label="Status for Caliper refinishing"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="69" data-kind="Estimate">
+<label><input type="checkbox" value="70000"  ><span>White powder coat · factory RAYS</span><b>$700.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Price all four factory RAYS with tire removal, refitting and balancing.</p><div class="order"><select aria-label="Status for White powder coat · factory RAYS"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="70" data-kind="Listed">
+<label><input type="checkbox" value="21300"  ><span>Lug nuts</span><b>$213.00</b></label>
+<div class="spec"><div><em>Listed</em> <code>40224-JK00A ×20</code></div>
+<p>Factory wheels only. Twenty at $10.65 if replacing every nut. Recheck the seat for aftermarket wheels.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://conceptzperformance.com/nissan-infiniti-nissan-oem-wheel-lug-nut-nissan-370z-infiniti-g35-g37-q40-q50-q60-40224-jk00a_p_9693.php">Concept Z ↗</a><select aria-label="Status for Lug nuts"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="71" data-kind="Listed">
+<label><input type="checkbox" value="115996"  ><span>Continental DWS06 Plus · 245/40R19 front and 285/35R19 rear</span><b>$1,159.96</b></label>
+<div class="spec"><div><em>Listed</em> <code>44YR9DWS06PXL · 835YR9DWS06P</code></div>
+<p>Tire Rack shows $517.98 for the fronts and $320.99 per rear. Verify load ratings and both sizes before checkout. Mounting is extra.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.tirerack.com/tires/continental-extremecontact-dws-06-plus?partnum=44YR9DWS06PXL">Tire Rack · Front ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://www.tirerack.com/tires/continental-extremecontact-dws-06-plus?partnum=835YR9DWS06P">Tire Rack · Rear ↗</a><select aria-label="Status for Continental DWS06 Plus · 245/40R19 front and 285/35R19 rear"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<p><b>All eight projects · $28,845</b> in rough estimates. Some kits may overlap. Tax, shipping, most labor and the ideas below are extra. Check fitment and condition before ordering.</p></section>
+<p><b id="full"></b> across all eight projects, before tax, shipping, most labor and the ideas below. Check the VIN, selected options and current stock before ordering.</p>
+<p class="explain">We count the thermostat gasket once with the timing seals, one fewer PCV valve with both covers, and no extra clutch line with the clutch kit. Project totals show the full plan. Picks and remaining costs apply the same rules within each basket.</p><p id="progress"></p></section>
 <section><div class="section-head"><div><div class="eyebrow">THE LOOK · CONCEPT RENDER ABOVE</div><h2>White on white, with a dragon.</h2></div></div>
 <div class="grid three">
 <article class="card"><h3>Body and glass</h3><p>Dragon wrap, carbon roof and hatch accents, black side and rear louvers. Keep the V1 wing and finish the white windshield strip with a red O.</p></article>
@@ -125,31 +363,103 @@ output{font-size:20px;font-weight:900;margin-right:auto}.card p{margin-bottom:0}
 <footer class="footer"><a href="showcase.html#buildsheet">See what’s actually on #0662 →</a></footer></main>
 <div class="tray"><output aria-live="polite"></output><button class="btn" id="review">My picks</button><button class="btn" id="clear">Clear</button></div>
 <script>
-const boxes = [...document.querySelectorAll('input')];
-const key = 'nismo0662.dream.v1';
-const nameOf = box => box.nextElementSibling.textContent;
+const $ = s => document.querySelector(s)
+const key = 'nismo0662.dream.v1'
+const stateKey = key + '.status'
+const parts = Array.from(document.querySelectorAll('.part'), el => ({
+  el, id: Number(el.dataset.id), kind: el.dataset.kind, box: el.querySelector('input'),
+  status: el.querySelector('select'), name: el.querySelector('label span').textContent
+}))
+const first = parts.filter(p => p.box.hasAttribute('data-first'))
+const listed = p => !['Estimate','Hold'].includes(p.kind)
+const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const money = n => currency.format(n/100)
+const overlaps = [[2,3,749],[4,10,2404],[36,34,2890]]
+function cost(group, context = group){
+  const ids = new Set(context.map(p=>p.id))
+  return group.reduce((sum,p)=>{
+    const discount = overlaps.find(([part,kit])=>p.id===part && ids.has(kit))
+    return sum + Number(p.box.value) - (discount ? discount[2] : 0)
+  },0)
+}
 try {
-  const saved = JSON.parse(localStorage.getItem(key) || '[]');
-  boxes.forEach(box => box.checked = saved.includes(nameOf(box)));
-} catch {}
+  const saved = JSON.parse(localStorage.getItem(key) || '[]')
+  const states = JSON.parse(localStorage.getItem(stateKey) || '{}')
+  for(const p of parts){
+    p.box.checked = !p.box.disabled && saved.includes(p.name)
+    if(['Purchased','Installed'].includes(states[p.name])) p.status.value = states[p.name]
+  }
+} catch { $('#warning').hidden = false }
+function save(){
+  try {
+    localStorage.setItem(key,JSON.stringify(parts.filter(p=>p.box.checked).map(p=>p.name)))
+    localStorage.setItem(stateKey,JSON.stringify(Object.fromEntries(parts.map(p=>[p.name,p.status.value]))))
+  } catch { $('#warning').hidden = false }
+}
+const filter = $('#filter'), search = $('input[type=search]')
+function show(){
+  const term = search.value.trim().toLowerCase()
+  const mode = filter.value
+  const visible = parts.filter(p=>{
+    const match = mode==='All parts' || (mode==='My picks' && p.box.checked) ||
+      (mode==='First 10' && first.includes(p)) || (mode==='Listed prices' && listed(p)) ||
+      (mode==='Estimates' && p.kind==='Estimate') || (mode==='Holds' && p.kind==='Hold') ||
+      p.status.value===mode
+    p.el.hidden = !match || ![p.name,p.el.querySelector('code')?.textContent||'',p.el.querySelector('p').textContent].join(' ').toLowerCase().includes(term)
+    return !p.el.hidden
+  })
+  for(const section of document.querySelectorAll('details')){
+    const group = visible.filter(p=>section.contains(p.el))
+    section.hidden = !group.length
+    section.querySelector('strong').textContent = money(cost(group))
+    if(term || mode!=='All parts') section.open = !!group.length
+  }
+  $('#none').hidden = !!visible.length
+}
 function update(){
-  const picks = boxes.filter(box => box.checked);
-  const total = picks.reduce((n,box) => n + Number(box.value),0);
-  document.querySelector('output').textContent = picks.length + ' picked · $' + total.toLocaleString('en-US');
-  document.querySelector('#review').disabled = !picks.length;
-  try {localStorage.setItem(key,JSON.stringify(picks.map(nameOf)))} catch {}
+  const picks = parts.filter(p=>p.box.checked)
+  const planned = p=>p.status.value==='Planned'
+  const due = picks.filter(planned)
+  const pickedContext = parts.filter(p=>p.box.checked || !planned(p))
+  for(const p of parts) p.status.classList.toggle('done',!planned(p))
+  $('#remaining').textContent = money(cost(parts.filter(planned),parts))
+  $('#progress').textContent = ['Purchased','Installed'].map(s=>parts.filter(p=>p.status.value===s).length+' '+s.toLowerCase()).join(' · ')+' · '+parts.filter(p=>p.kind==='Hold').length+' fitment holds'
+  $('output').textContent = picks.length+' picked · '+money(cost(picks))
+  const line=document.createElement('span')
+  line.textContent = money(cost(due,pickedContext))+' to buy · '+picks.filter(p=>p.kind==='Estimate').length+' estimates'
+  $('output').append(line)
+  $('#review').disabled = !picks.length
+  show()
 }
-function review(){
-  document.querySelectorAll('details').forEach(d => d.open = !!d.querySelector(':checked'));
-  document.querySelector('input:checked')?.scrollIntoView({block:'center'});
+for(const [id,group] of [['listed',parts.filter(listed)],['estimated',parts.filter(p=>p.kind==='Estimate')]]){
+  $('#'+id).textContent=money(cost(group))+' · '+group.length+' items'
 }
-document.addEventListener('change',update);
-document.querySelector('#starter').onclick = () => {
-  boxes.forEach(box => box.checked = box.hasAttribute('data-first'));
-  update();
-  review();
-};
-document.querySelector('#review').onclick = review;
-document.querySelector('#clear').onclick = () => {boxes.forEach(box => box.checked = false); update()};
-update();
+$('#full').textContent='Full plan · '+money(cost(parts))
+$('#starter').textContent='Load first 10 · '+money(cost(first))
+function view(mode){
+  filter.value=mode
+  search.value=''
+  update()
+  $('.filter').scrollIntoView({block:'start'})
+}
+$('#starter').onclick=()=>{
+  parts.forEach(p=>p.box.checked=first.includes(p))
+  save()
+  view('My picks')
+}
+$('#review').onclick=()=>view('My picks')
+$('#reset').onclick=()=>view('All parts')
+$('#clear').textContent='Clear picks'
+$('#clear').onclick=()=>{
+  parts.forEach(p=>p.box.checked=false)
+  save()
+  if(filter.value==='My picks') view('All parts')
+  else update()
+}
+search.oninput=show
+filter.onchange=show
+document.querySelector('#parts').addEventListener('change',e=>{
+  if(e.target.closest('.part')){save();update()}
+})
+update()
 </script></body></html>
