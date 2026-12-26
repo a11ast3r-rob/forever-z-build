@@ -1,6 +1,6 @@
 # Forever Z Build
 
-Living ownership/build journal for the actual **2013 Pearl White Nissan 370Z NISMO 6MT**, now home in Missouri and being driven.
+Living ownership/build journal for the actual **2013 Pearl White Nissan 370Z NISMO 6MT**, now home and being driven.
 
 ## Current state — 2026-09-28
 
@@ -44,4 +44,4 @@ Living ownership/build journal for the actual **2013 Pearl White Nissan 370Z NIS
 
 **Learn the actual car before changing the car.** Real driving behavior, scanner evidence, measurements and inspection outrank generic “replace it at 144k” advice.
 
-GitHub Pages: https://a11ast3r-rob.github.io/forever-z-build/
+GitHub Pages: ./

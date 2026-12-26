@@ -16,67 +16,6 @@ Use these three states whenever we learn something new:
 
 ---
 
-# Phase 0 — While it is still a candidate
-
-## Listing / identity
-- [ ] Save dealer listing URL
-- [ ] Save listing screenshots / photos
-- [ ] Record VIN
-- [ ] Record stock number
-- [ ] Record advertised mileage
-- [ ] Record advertised trim
-- [ ] Record transmission
-- [ ] Record exterior / interior color
-- [ ] Record advertised price
-- [ ] Record dealer fees shown
-- [ ] Record date information was captured
-
-## History / paperwork
-- [x] Pull vehicle-history report — CARFAX reviewed 2026-09-07
-- [x] Check title-brand history — no salvage/junk/rebuilt/fire/flood/hail/lemon brands reported; lien clearance still must be confirmed at sale
-- [x] Check accident / damage history — minor right-rear damage 2019; sideswipe collision 2023
-- [x] Check ownership count if available — CARFAX reports 9 previous owners
-- [x] Check service-history entries — 25 CARFAX service-history records reviewed
-- [ ] Ask for maintenance receipts
-- [ ] Ask whether dealer performed inspection / reconditioning
-- [ ] Ask what work the dealer has already done
-- [ ] Confirm number of keys
-- [ ] Confirm no unresolved lien / title issue
-
-## 2009-specific verification
-- [ ] Verify physical Sport vs non-Sport hardware: 19-inch RAYS? large Sport brakes? SynchroRev Match? VLSD?
-- [ ] Verify electronic steering-column-lock campaign / repair status
-- [ ] Ask whether steering-lock fuse/bypass work has already been done
-- [x] Note clutch hydraulic / CSC history — clutch master + slave replaced at 55,781 mi in 2017; original CSC is not still installed
-- [ ] Identify the 2017 replacement type — OEM-style internal CSC, upgraded internal CSC, or external/CMAK-style conversion
-- [ ] Obtain Feb 14, 2026 front-cover/water-pump invoice and determine whether oil-gallery gaskets/updated hardware were included
-- [ ] Note any engine, transmission, differential, or clutch replacement history
-
-## Pre-purchase inspection
-- [ ] Obtain February 2026 repair order for front cover, water pump, A/C, coolant and alignment
-- [ ] Obtain August 2026 Peoria Nissan inspection/work order
-- [ ] Ask why A/C compressor replacement appears twice in Jan/Feb 2026
-- [ ] Ask why front rotors were reported replaced again in Apr 2025 after a May 2024 front brake job
-- [ ] Arrange independent PPI if possible
-- [ ] Cold-start inspection
-- [ ] Scan for stored / pending codes
-- [ ] Inspect for leaks
-- [ ] Inspect engine oil condition
-- [ ] Inspect coolant condition
-- [ ] Inspect heater-hose connector/bleeder near the firewall for age, cracking or coolant residue
-- [ ] Inspect clutch fluid / brake fluid
-- [ ] Inspect tires and date codes
-- [ ] Inspect brakes
-- [ ] Inspect suspension / bushings
-- [ ] Inspect wheel bearings
-- [ ] Inspect underbody / splash shields
-- [ ] Inspect accident-repair clues, especially 2019 right-rear damage and 2023 sideswipe repair areas
-- [ ] Inspect exhaust / catalytic-converter condition
-- [ ] Inspect aftermarket wiring
-- [ ] Confirm what is stock vs modified
-
-## Private acquisition details removed
-
 # Phase 1 — Before the car comes home
 
 ## Garage readiness
@@ -240,7 +179,7 @@ This is the **mod inventory**.
 - [ ] Brake-fluid service date if known
 
 ## Engine / exhaust
-- [x] Intake stock or modified — CARFAX documents cold air intake installed at 75,637 mi
+
 - [ ] Exhaust stock or modified
 - [ ] Headers / test pipes / HFCs?
 - [ ] Tune present?
@@ -291,7 +230,7 @@ This is the **mod inventory**.
 - [ ] Transmission-fluid history known
 - [ ] Differential-fluid history known
 - [x] Recent coolant history known — flushed/changed 2026-02-14 and again 2026-08-07; still verify present level/condition
-- [x] Spark-plug replacement documented — replaced at 97,797 mi on 2024-08-09
+
 - [ ] Heater-hose connector/bleeder condition documented; replace with a quality metal piece during coolant service if original/aged
 - [ ] Brake-fluid history known
 - [ ] Clutch-fluid history known

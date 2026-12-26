@@ -2,8 +2,6 @@
   const filename = location.pathname.split('/').pop() || 'index.html';
   const officialGuide = 'https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/shared/2013/2013-nissan-service-maintenance-guide.pdf';
   const ownerManual = 'https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/zroadster/2013/2013-Nissan-ZRoadster-owner-manual.pdf';
-  const moTitleGuide = 'https://dor.mo.gov/motor-vehicle/titling-registration/';
-  const moBuyingGuide = 'https://dor.mo.gov/motor-vehicle/titling-registration/buying-vehicle.html';
 
   const setSmall = (selector, text) => {
     const row = document.querySelector(selector)?.closest('label, .check');
@@ -36,7 +34,7 @@
     const item = document.createElement('div');
     item.id = 'fz-history-2026-09';
     item.className = 'history-item';
-    item.innerHTML = '<time>Sep 11, 2026<br><small>144,009 mi</small></time><div><b>Valve-cover gasket service + safety inspection</b><span>the selling Nissan dealer documented valve cover gasket(s) replaced, safety inspection performed, and the car washed/detailed. Treat the gasket job as freshly completed: verify it stays dry after transport and the first heat cycles rather than replacing anything again.</span></div>';
+    item.innerHTML = '<time>Sep 11, 2026<br><small>144,009 mi</small></time><div><b>Valve-cover gasket service + safety inspection</b><span>Nissan dealer documented valve cover gasket(s) replaced, safety inspection performed, and the car washed/detailed. Treat the gasket job as freshly completed: verify it stays dry after transport and the first heat cycles rather than replacing anything again.</span></div>';
     list.appendChild(item);
   };
 
@@ -46,14 +44,12 @@
     const existing = [...list.querySelectorAll('.history-item')].find(item => item.textContent.includes('56,535 mi') && item.textContent.toLowerCase().includes('clutch slave cylinder'));
     if (!existing) return;
     const detail = existing.querySelector('span');
-    if (detail) detail.textContent = 'CARFAX for VIN [vehicle identifier removed] documents the CSC replaced January 16, 2018. No clutch disc, pressure plate, flywheel or clutch-master replacement is documented in the available CARFAX. At roughly 144k miles, this replacement CSC has about 87k miles of use, so inspect the system closely but do not replace a clutch that is still behaving well.';
+    if (detail) detail.textContent = 'CARFAX for NISMO #0662 documents the CSC replaced January 16, 2018. No clutch disc, pressure plate, flywheel or clutch-master replacement is documented in the available CARFAX. At roughly 144k miles, this replacement CSC has about 87k miles of use, so inspect the system closely but do not replace a clutch that is still behaving well.';
   };
 
   const landingCards = `
-    <div class="section-head"><div><div class="eyebrow">home LANDING PLAN</div><h2>Arrival, paperwork and the first boring miles</h2></div><span class="muted">Make it legal, document what arrived, then learn the car.</span></div>
+    <div class="section-head"><div><div class="eyebrow">BASELINE OWNERSHIP PLAN</div><h2>Arrival, inspection and the first boring miles</h2></div><span class="muted">Document the condition, then learn the car.</span></div>
     <div class="grid three">
-      <article class="card"><div class="top"><h3>Missouri title + inspection</h3><span class="status s-red">DO EARLY</span></div><p>This 2013 is outside Missouri's first-10-years safety-inspection exemption. For an out-of-state title, an authorized Missouri safety inspection that is no more than 60 days old also satisfies the ID/OD inspection requirement. Missouri gives a newly purchased vehicle 30 days from purchase to apply for title. home is outside the St. Louis emissions-testing area.</p><div class="module-meta"><span class="mini">safety inspection</span><span class="mini">ID / OD</span><span class="mini">30-day title clock</span><span class="mini">no home emissions test</span></div><p style="margin-bottom:0"><a href="${moTitleGuide}" target="_blank" rel="noopener noreferrer">Missouri titling requirements ↗</a> · <a href="${moBuyingGuide}" target="_blank" rel="noopener noreferrer">Buying-a-vehicle checklist ↗</a></p></article>
-      <article class="card"><div class="top"><h3>Two-shop strategy if needed</h3><span class="status s-blue">CALL AHEAD</span></div><p><b>Torq'd Performance & Repair</b> is a good local candidate for the modification / health assessment because they work with aftermarket and performance hardware. <b>Allan's Auto Repair</b> is listed as a Missouri safety-inspection station and is a practical state-inspection/general-repair option. One shop can do both only if it is currently an authorized inspection station and comfortable evaluating a 370Z.</p><div class="module-meta"><span class="mini">Torq'd · 417-623-8677</span><span class="mini">Allan's · 417-396-0583</span><span class="mini">confirm appointment + scope</span></div></article>
       <article class="card"><div class="top"><h3>As-delivered modification audit</h3><span class="status s-amber">IDENTIFY FIRST</span></div><p>Photograph the engine bay and underside before buying parts. Confirm whether the dual intake boxes/tubes are OEM, whether the exhaust/cats/muffler are factory NISMO pieces, and whether the suspension has OEM springs/dampers or aftermarket springs/coilovers. Also note wheel spacers/lugs, brake hardware, wiring, audio changes and anything that looks freshly disturbed.</p><div class="module-meta"><span class="mini">intakes</span><span class="mini">exhaust + cats</span><span class="mini">springs / coilovers</span><span class="mini">wiring + audio</span></div></article>
       <article class="card"><div class="top"><h3>Daily-driver rules</h3><span class="status s-green">KEEP IT EASY</span></div><p>After startup, drive gently while the drivetrain comes up to temperature; save high RPM and heavy load until oil temperature is established. Approach steep driveways and speed bumps diagonally when clearance requires it. Our conservative ownership target is oil/filter about every 4,000 miles or 6 months, whichever comes first, while using condition/history to avoid pointless duplicate service.</p><div class="module-meta"><span class="mini">warm gently</span><span class="mini">protect NISMO lip</span><span class="mini">4k / 6mo owner target</span><span class="mini">log every service</span></div></article>
       <article class="card"><div class="top"><h3>Fresh valve-cover work</h3><span class="status s-green">DONE · VERIFY</span></div><p>The valve-cover gasket(s) were replaced September 11, 2026 at 144,009 miles. On arrival, inspect the rear/outer cover seams for fresh oil, then recheck after several heat cycles and during routine under-hood checks. A dry repair stays in the “done” column; no reason to reopen it.</p><div class="module-meta"><span class="mini">09/11/2026</span><span class="mini">144,009 mi</span><span class="mini">watch for re-seep</span></div></article>
@@ -88,7 +84,7 @@
     updateClutchHistory();
 
     setSmall('[data-check="transport-photos"]', 'Before moving it: all four corners, roof, windshield, wheels, NISMO front lip / bumper underside, rocker edges, visible underside and odometer. Photograph any loading-ramp scrape immediately.');
-    setSmall('[data-check="damage-compare"]', 'Compare every panel, wheel and the low front aero to dealer photos. Also look at the pavement under the engine/transmission/rear diff for fresh transport-day drips before driving away.');
+    setSmall('[data-check="damage-compare"]', 'Compare every panel, wheel and the low front aero to baseline photos. Also look at the pavement under the engine/transmission/rear diff for fresh transport-day drips before driving away.');
     setSmall('[data-check="cold-start"]', 'Rattle, smoke, belt noise, idle stability and warning lights. Note crank speed; if transport left the battery weak, test/charge it rather than judging the engine from a low-voltage start.');
     setSmall('[data-check="leaks"]', 'Especially freshly serviced valve-cover seams, front cover, transmission, rear diff bushing and driveline seals. Recheck the ground after the first drive/heat cycle.');
     setSmall('[data-check="bushings"]', 'Front compression bushings, diff bushing, ball joints, tie rods, sway links, steering linkage, engine/trans mounts and wheel-bearing play/noise. Look for dark streaks below the fluid-filled rear diff bushing.');
@@ -97,7 +93,7 @@
     setSmall('[data-check="tires-brakes"]', 'Tread depth, DOT dates, wear pattern, pad thickness, rotor/caliper condition, plus flexible brake hoses and hard lines.');
 
     const arrival = document.querySelector('#arrival');
-    addSectionAfter(arrival, 'fz-home-landing', landingCards);
+    addSectionAfter(arrival, 'fz-ownership-landing', landingCards);
 
     const mechanical = document.querySelector('#mechanical');
     if (mechanical) {
@@ -127,7 +123,7 @@
     setSmall('[data-key="arrival.roadTest"]', 'Clutch, all gears, steering, brakes, bearings, vibration, diff clunks and suspension noise; note pull, crooked steering wheel or odd tire behavior before alignment.');
 
     const arrivalSection = document.querySelector('[data-key="arrival.transportPhotos"]')?.closest('section');
-    addSectionAfter(arrivalSection, 'fz-baseline-home', landingCards);
+    addSectionAfter(arrivalSection, 'fz-baseline-ownership', landingCards);
     addSectionAfter(arrivalSection, 'fz-baseline-clutch', clutchCards);
 
     const plugLabel = [...document.querySelectorAll('#services b')].find(el => el.textContent.includes('NISMO spark plugs'));

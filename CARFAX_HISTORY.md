@@ -5,7 +5,7 @@ Updated **2026-09-28**.
 ## Vehicle this file applies to
 
 - **2013 Nissan 370Z NISMO**
-- **VIN: [vehicle identifier removed]**
+- **Build number: #0662**
 - Pearl White Metallic
 - 6-speed manual
 - VQ37VHR 3.7L V6
@@ -16,7 +16,7 @@ Updated **2026-09-28**.
 
 An earlier version of this repository file described a different **2009 370Z candidate**. That old candidate history is not the history of the NISMO we purchased.
 
-The previously cited **97,797-mile “ignition coil(s) replaced / spark plug(s) replaced”** entry belonged to that other car. It must **not** be used when planning maintenance for VIN [vehicle identifier removed].
+The previously cited **97,797-mile “ignition coil(s) replaced / spark plug(s) replaced”** entry belonged to that other car. It must **not** be used when planning maintenance for NISMO #0662.
 
 For the actual NISMO, the CARFAX records we currently have contain **no documented spark-plug or ignition-coil replacement**.
 

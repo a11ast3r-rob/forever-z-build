@@ -28,7 +28,7 @@ Inspect first. Establish unknown maintenance clocks. Replace confirmed wear. The
 
 ## CARFAX engine-history correction
 
-The VIN-specific records audit on 2026-09-28 corrected a cross-file mixup. The previously discussed 97,797-mile spark-plug / ignition-coil replacement belonged to a different **2009 370Z candidate**, not VIN **[vehicle identifier removed]**.
+The VIN-specific records audit on 2026-09-28 corrected a cross-file mixup. The previously discussed 97,797-mile spark-plug / ignition-coil replacement belonged to a different **2009 370Z candidate**, not VIN **NISMO #0662**.
 
 For our actual 2013 NISMO:
 - no spark-plug replacement is documented in the CARFAX records currently available,

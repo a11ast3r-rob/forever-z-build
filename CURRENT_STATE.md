@@ -12,7 +12,7 @@ Last maintenance update: **2026-11-04**
 
 ## Status
 
-**2013 Pearl White 370Z NISMO 6MT is purchased, delivered, home in Missouri and actively being driven.**
+**2013 Pearl White 370Z NISMO 6MT is purchased, delivered, home and actively being driven.**
 
 Current phase: **diagnose CEL → establish 144k baseline → fix front audio → inspect/tighten chassis → add longevity upgrades only where evidence supports them.**
 
@@ -44,7 +44,7 @@ CARFAX also highlights **2026-05-22 at 140,777 miles**:
 
 The earlier 97,797-mile “spark plug(s) / ignition coil(s) replaced” item was traced to a different **2009 370Z candidate CARFAX**, not our NISMO.
 
-For VIN **[vehicle identifier removed]**, the records currently available contain:
+For VIN **NISMO #0662**, the records currently available contain:
 - **no documented spark-plug replacement,**
 - **no documented ignition-coil replacement.**
 
@@ -58,7 +58,7 @@ Full project page: **engine-history.html**.
 
 ## Clutch / CSC history — Sep 28
 
-CARFAX for VIN **[vehicle identifier removed]** documents:
+CARFAX for **NISMO #0662** documents:
 - **01/16/2018 at 56,535 miles — clutch slave cylinder replaced.**
 - No clutch-disc, pressure-plate, flywheel or clutch-master-cylinder replacement is documented in the available report.
 
