@@ -3,6 +3,31 @@
 This file preserves the chronological history. The website shows the current plan; this log shows how we got there.
 
 
+## 2026-12-28 — Rear backup camera installation (in progress)
+
+2013 Nissan 370Z NISMO #0662 — aftermarket rear camera integration with the Kenwood DMX7706S and existing iDatalink Maestro RR.
+
+Today's work / wiring plan:
+- Keep the factory taillight harness intact; no cutting or tapping at the rear.
+- Route camera wiring along the driver's side, away from the amplifier power cable on the passenger side.
+- Yellow RCA → Kenwood rear camera input.
+- Camera red power wire → blue extension wire → appropriate fused, switched 12V source at the front (final source pending confirmation).
+- Camera black ground wire → black extension wire → chassis ground.
+- Reuse spare blue/black speaker wire as the camera power extension, disconnected from all audio equipment.
+- Leave the small red trigger lead attached to the RCA insulated at both ends; the existing Maestro RR handles reverse detection.
+
+Still to confirm:
+- Final power source.
+- Video signal.
+- Automatic reverse switching.
+- Image orientation.
+- Cable securing.
+- Trim reinstallation.
+
+**Status: In progress.** Do not mark complete until the owner confirms successful testing. Front camera remains a separate planned upgrade.
+
+[Camera upgrade log](camera-upgrade.html)
+
 ## 2026-11-04 — Brakes and filters complete; weekend plan
 
 - Front and rear Z1 Ceramic Street pads installed October 31 and bedded in; brakes now reported feeling good.
