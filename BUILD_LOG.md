@@ -8,16 +8,14 @@ This file preserves the chronological history. The website shows the current pla
 2013 Nissan 370Z NISMO #0662 — aftermarket rear camera integration with the Kenwood DMX7706S and existing iDatalink Maestro RR.
 
 Today's work / wiring plan:
-- Keep the factory taillight harness intact; no cutting or tapping at the rear.
-- Route camera wiring along the driver's side, away from the amplifier power cable on the passenger side.
-- Yellow RCA → Kenwood rear camera input.
-- Camera red power wire → blue extension wire → appropriate fused, switched 12V source at the front (final source pending confirmation).
-- Camera black ground wire → black extension wire → chassis ground.
-- Reuse spare blue/black speaker wire as the camera power extension, disconnected from all audio equipment.
-- Leave the small red trigger lead attached to the RCA insulated at both ends; the existing Maestro RR handles reverse detection.
+- The original plan used the blue and black speaker wires to run power and ground to the front. I undid that run and connected the black ground lead at the existing rear chassis ground.
+- I’m routing the yellow RCA cable along the driver’s side to the Kenwood rear camera input, away from the passenger-side amplifier power cable.
+- The inline fuse holder is in place. I plan to power the camera from the rear reverse lamp circuit once I verify the supply wire. The final connection is still pending.
+- The Maestro RR handles reverse detection. Both ends of the small red RCA trigger lead will stay insulated.
 
-Still to confirm:
-- Final power source.
+Still to confirm
+
+- Reverse-only power, fuse rating and ground connection.
 - Video signal.
 - Automatic reverse switching.
 - Image orientation.
