@@ -13,6 +13,8 @@ Today's work / wiring plan:
 - I connected the inline fuse holder to the tan wire at the driver’s side rear grommet. I still need to check the splice and verify that the wire supplies 12V only in reverse.
 - The Maestro RR handles reverse detection. Both ends of the small red RCA trigger lead will stay insulated.
 
+First test with the camera fuse removed — both factory reverse lights worked. The Kenwood showed a blank blue screen in reverse. A 2A fuse is on hand. Fuse suitability and camera power still need verification.
+
 Still to confirm
 
 - Reverse-only power, fuse rating and ground connection.
