@@ -10,7 +10,7 @@ This file preserves the chronological history. The website shows the current pla
 Today's work / wiring plan:
 - The original plan used the blue and black speaker wires to run power and ground to the front. I undid that run and connected the black ground lead at the existing rear chassis ground.
 - I’m routing the yellow RCA cable along the driver’s side to the Kenwood rear camera input, away from the passenger-side amplifier power cable.
-- The inline fuse holder is in place. I plan to power the camera from the rear reverse lamp circuit once I verify the supply wire. The final connection is still pending.
+- I connected the inline fuse holder to the tan wire at the driver’s side rear grommet. I still need to check the splice and verify that the wire supplies 12V only in reverse.
 - The Maestro RR handles reverse detection. Both ends of the small red RCA trigger lead will stay insulated.
 
 Still to confirm
