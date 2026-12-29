@@ -17,7 +17,7 @@ With the camera fuse out, both factory reverse lights worked and the Kenwood swi
 
 After I reseated the fuse and connection, the Kenwood displayed a clear rear image and the camera lights worked as expected. The exact cause of the initial failure is unknown.
 
-I first noticed a hum when I installed the NVX amplifier and left it unresolved. I haven’t confirmed whether it’s the same noise I hear in reverse now. Today’s hum seems to come from the front speakers. It stays at the same level when I adjust the volume, and the Kenwood mutes the music in reverse. I heard the hum in reverse with the camera fuse both installed and removed. It stopped in neutral, even with the camera screen open manually.
+I first noticed a hum when I installed the NVX amplifier and left it unresolved. I haven’t confirmed whether it’s the same noise I hear in reverse now. Today’s hum seems to come from the front speakers. It stays at the same level when I adjust the volume, and the Kenwood mutes the music in reverse. I heard the hum in reverse with the camera fuse both installed and removed. It stopped in neutral, even with the camera screen open manually. I repositioned the audio RCA cables in the hatch and the hum persisted.
 
 Remaining checks
 
