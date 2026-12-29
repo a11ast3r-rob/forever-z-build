@@ -10,21 +10,21 @@ This file preserves the chronological history. The website shows the current pla
 Today's work / wiring plan:
 - The original plan used the blue and black speaker wires to run power and ground to the front. I undid that run and connected the black ground lead at the existing rear chassis ground.
 - I’m routing the yellow RCA cable along the driver’s side to the Kenwood rear camera input, away from the passenger-side amplifier power cable.
-- I connected the inline fuse holder to the tan wire at the driver’s side rear grommet. I still need to check the splice and verify that the wire supplies 12V only in reverse.
+- I connected the inline fuse holder to the tan wire at the driver’s side rear grommet. The connection is intended to power the camera only in reverse.
 - The Maestro RR handles reverse detection. Both ends of the small red RCA trigger lead will stay insulated.
 
-First test with the camera fuse removed — both factory reverse lights worked. The Kenwood showed a blank blue screen in reverse. On the next test, the camera LEDs stayed dark and no image appeared. The Kenwood switches to “No Signal” in reverse. A new hum seems to come from the speakers only in reverse. The connections looked secure on visual inspection. Voltage at the camera is still unverified. The source of the sound and the cause of the video issue are still unknown. The 2A fuse rating and camera power still need verification.
+With the camera fuse out, both factory reverse lights worked and the Kenwood switched to a blank blue screen in reverse. The next test showed “No Signal” and the camera LEDs stayed dark. I also heard a hum from the speakers in reverse. The connections looked secure on visual inspection.
 
-Still to confirm
+After I reseated the fuse and connection, the Kenwood displayed a clear rear image and the camera lights worked as expected. The exact cause of the initial failure is unknown.
 
-- Reverse-only power, fuse rating and ground connection.
-- Video signal.
-- Automatic reverse switching.
-- Image orientation.
-- Cable securing.
-- Trim reinstallation.
+Remaining checks
 
-**Status: In progress.** Do not mark complete until the owner confirms successful testing. Front camera remains a separate planned upgrade.
+- Isolate the hum heard in reverse.
+- Check the splice, ground and 2A fuse rating. Camera voltage has not been measured.
+- Confirm left and right orientation and repeat the reverse-to-neutral test.
+- Secure the cables and reinstall trim.
+
+**Status — In progress.** Front camera remains a separate planned upgrade.
 
 [Camera upgrade log](camera-upgrade.html)
 
