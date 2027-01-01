@@ -43,12 +43,12 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <h1>DREAM <span>BUILD</span></h1>
 <p class="lead">Keep the original VQ37VHR. Give it a little more room to breathe. We’re dreaming of 310–325 whp on pump gas and a car we’d still take on a thousand-mile road trip.</p>
 </div><a href="dragon.webp"><img src="dragon.webp" width="1774" height="444" style="height:auto" alt="Open the full concept render of #0662 aired out on white six-spokes with a blue and red dragon wrap"></a></header>
-<section id="parts"><div class="section-head"><div><div class="eyebrow">THE GARAGE · PARTS PLAN</div><h2>What goes on the shelf first?</h2></div><button class="btn" id="starter">Load first 10</button></div>
-<p>Pick parts for #0662 or load our first ten to replace your picks. Mark what’s on the shelf and what’s on the car. Picks and progress stay in this browser.</p>
+<section id="parts"><div class="section-head"><div><div class="eyebrow">THE GARAGE · PARTS PLAN</div><h2>Parts by work session</h2></div><button class="btn" id="starter">Show fluid service</button></div>
+<p><a class="btn" href="roadmap.html">View priority plan ↗</a></p><p>Start with diagnosis and inspection. Filter by work session to compare options. Selecting a session keeps your picks. Some parts appear in two sessions and count once. Mark what’s on the shelf and what’s on the car. Picks and progress stay in this browser.</p>
 <div class="grid three" id="stats"><div class="card"><div class="eyebrow">LISTINGS &amp; STARTING PRICES</div><h3 id="listed"></h3></div><div class="card"><div class="eyebrow">ESTIMATES</div><h3 id="estimated"></h3></div><div class="card"><div class="eyebrow">STILL TO BUY · ALL PROJECTS</div><h3 id="remaining"></h3></div></div>
 <p class="explain">Drivetrain review · December 31, 2026 · Earlier prices from December 14, 2026 · USD. Listed prices are snapshots. Struck-through amounts show regular prices. Starting prices may change with options. Estimates stay in the budget until we have a match. Holds include alternatives and incompatible parts. They are excluded from totals. Fitment notes use seller catalogs for the 2013 NISMO 6MT. Confirm options by VIN. Z1 numbers identify store listings.</p>
-<div class="toplinks filter" id="drivetrain"><input type="search" placeholder="Find a part or number" aria-label="Search parts"><select id="filter" aria-label="View parts"><option>All parts</option><option>Drivetrain</option><option>Fluid service</option><option>My picks</option><option>First 10</option><option>Listed prices</option><option>Estimates</option><option>Holds</option><option>Planned</option><option>Purchased</option><option>Installed</option></select><button class="btn" id="reset">Show all</button></div>
-<p id="none" hidden>No matching parts. Try another search or show all.</p><p id="warning" role="status" hidden>Browser storage is unavailable. Changes only last while this page is open.</p>
+<div class="toplinks filter" id="drivetrain"><input type="search" placeholder="Find a part or number" aria-label="Search parts"><select id="filter" aria-label="View parts"><option>All parts</option><option>Drivetrain</option><option value="service">00 · Fluid service</option><option value="exhaust">01 · Exhaust</option><option value="clutch">02 · Clutch and transmission</option><option value="rear">03 · Rear end</option><option value="engine">04 · Engine and cooling</option><option value="chassis">05 · Chassis and brakes</option><option value="finish">06 · Intake and tune</option><option>My picks</option><option>Original 10</option><option>Listed prices</option><option>Estimates</option><option>Holds</option><option>Planned</option><option>Purchased</option><option>Installed</option></select><button class="btn" id="reset">Show all</button></div>
+<p id="sessionNote" aria-live="polite"></p><p id="none" hidden>No matching parts. Try another search or show all.</p><p id="warning" role="status" hidden>Browser storage is unavailable. Changes only last while this page is open.</p>
 <details><summary><small>01</small>Engine refresh<strong></strong></summary><p>Check hot oil pressure, compression and leak-down first. If the front cover comes off, price the overlapping work together. Healthy rings and heads stay put.</p>
 <article class="part" data-id="0" data-kind="Listed">
 <label><input type="checkbox" value="7499" data-first ><span>Z1 oil gallery gaskets and hardware</span><b>$74.99</b></label>
@@ -183,7 +183,7 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <div class="spec"><div><em>Estimate</em> </div>
 <p>Request a quote including the EcuTek license, baseline and final dyno pulls.</p><div class="order"><select aria-label="Status for Custom EcuTek dyno tune"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>04</small>Six-speed, clutch and fluids<strong></strong></summary><p>Start with fluids if service history is unknown. Choose “Fluid service” in the filter for the four supply lines. Save the clutch, flywheel and one slave conversion for the same shop appointment. Confirm the installer accepts customer parts before starting the return window.</p>
+<details><summary><small>04</small>Six-speed, clutch and fluids<strong></strong></summary><p>Start with fluids if service history is unknown. Choose “00 · Fluid service” in the filter for the four supply lines. Save the clutch, flywheel and one slave conversion for the same shop appointment. Confirm the installer accepts customer parts before starting the return window.</p>
 <article class="part" data-id="77" data-kind="Listed">
 <label><input type="checkbox" value="7095" ><span>OEM 6MT fluid service kit</span><b>$70.95</b></label>
 <div class="spec"><div><em>Listed</em> <code>Z1 #52162</code></div>
@@ -436,13 +436,14 @@ function save(){
     localStorage.setItem(stateKey,JSON.stringify(Object.fromEntries(parts.map(p=>[p.name,p.status.value]))))
   } catch { $('#warning').hidden = false }
 }
+const sessions={"service":[77,78,79,80],"exhaust":[25,26,27,28,29,30,74],"clutch":[32,33,34,35,36,37,38,39,40,41,47,72,73],"rear":[42,43,44,45,46,74,75,54,56,57,58,59],"engine":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"chassis":[48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,75,76],"finish":[24,31]}
 const filter = $('#filter'), search = $('input[type=search]')
 function show(){
   const term = search.value.trim().toLowerCase()
   const mode = filter.value
   const visible = parts.filter(p=>{
-    const match = (mode==="Fluid service" && p.id>=77 && p.id<=80) || (mode==='Drivetrain' && ((p.id>=32 && p.id<=47) || (p.id>=72 && p.id<=80))) || mode==='All parts' || (mode==='My picks' && p.box.checked) ||
-      (mode==='First 10' && first.includes(p)) || (mode==='Listed prices' && listed(p)) ||
+    const match = (Object.hasOwn(sessions,mode) && sessions[mode].includes(p.id)) || (mode==='Drivetrain' && ((p.id>=32 && p.id<=47) || (p.id>=72 && p.id<=80))) || mode==='All parts' || (mode==='My picks' && p.box.checked) ||
+      (mode==='Original 10' && first.includes(p)) || (mode==='Listed prices' && listed(p)) ||
       (mode==='Estimates' && p.kind==='Estimate') || (mode==='Holds' && p.kind==='Hold') ||
       p.status.value===mode
     p.el.hidden = !match || ![p.name,p.el.querySelector('code')?.textContent||'',p.el.querySelector('p').textContent].join(' ').toLowerCase().includes(term)
@@ -455,6 +456,7 @@ function show(){
     if(term || mode!=='All parts') section.open = !!group.length
   }
   $('#none').hidden = !!visible.length
+  $('#sessionNote').textContent = Object.hasOwn(sessions,mode) ? visible.length+' entries · '+visible.filter(p=>p.kind==='Hold').length+' holds · Check only the parts you need. Section totals include optional upgrades.' : ''
 }
 function update(){
   const picks = parts.filter(p=>p.box.checked)
@@ -475,18 +477,14 @@ for(const [id,group] of [['listed',parts.filter(listed)],['estimated',parts.filt
   $('#'+id).textContent=money(cost(group))+' · '+group.length+' items'
 }
 $('#full').textContent='Full plan · '+money(cost(parts))
-$('#starter').textContent='Load first 10 · '+money(cost(first))
+$('#starter').textContent='Show fluid service · '+money(cost(parts.filter(p=>sessions.service.includes(p.id))))
 function view(mode){
   filter.value=mode
   search.value=''
   update()
   $('.filter').scrollIntoView({block:'start'})
 }
-$('#starter').onclick=()=>{
-  parts.forEach(p=>p.box.checked=first.includes(p))
-  save()
-  view('My picks')
-}
+$('#starter').onclick=()=>view('service')
 $('#review').onclick=()=>view('My picks')
 $('#reset').onclick=()=>view('All parts')
 $('#clear').textContent='Clear picks'
@@ -502,6 +500,12 @@ document.querySelector('#parts').addEventListener('change',e=>{
   if(e.target.closest('.part')){save();update()}
 })
 $('#driveLink').onclick=()=>view('Drivetrain')
-if(location.hash==='#drivetrain') view('Drivetrain')
-else update()
+function openJob(){
+ const job=location.hash.slice(1)
+ if(Object.hasOwn(sessions,job)) view(job)
+ else if(job==='drivetrain') view('Drivetrain')
+ else update()
+}
+window.addEventListener('hashchange',openJob)
+openJob()
 </script></body></html>
