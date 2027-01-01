@@ -32,9 +32,52 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '_site' . _site/
           python - <<'PY'
           from pathlib import Path
+          import re, shutil
+
+          # Publish reviewed assets only. Keep source notes and future uploads off Pages.
+          public = """
+          .nojekyll
+          assets/public/bajie-shop-supervisor.webp
+          assets/public/bose-harness-tap.webp
+          assets/public/garage-beginning.webp
+          assets/public/kenwood-dash-install.webp
+          assets/public/nismo-0662.webp
+          assets/public/nvx-amp-cubby.webp
+          assets/public/used-sub-trunk.webp
+          assets/public/wiring-progress.webp
+          audio.html
+          baseline.html
+          brakes-front-end.html
+          camera-upgrade.html
+          chassis.html
+          diagnostics.html
+          dragon.webp
+          dream.html
+          engine-history.html
+          feed.xml
+          history.html
+          index.html
+          maintenance-extra.js
+          maintenance.html
+          parts-shelf.js
+          public-config.js
+          public-data.js
+          roadmap.html
+          showcase.html
+          site-extra.js
+          site.css
+          tools.html
+          wishlist.html
+          """.split()
+          for filename in public:
+              src = Path(filename)
+              if src.is_symlink() or src.resolve() != Path.cwd() / src:
+                  raise SystemExit("Unexpected public path")
+              dst = Path('_site') / src
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(src, dst)
 
           def rewrite(path, replacements):
               page = Path(path)
@@ -81,6 +124,23 @@ jobs:
               if 'site-extra.js' not in text and '</body>' in text:
                   text = text.replace('</body>', marker + '\n</body>')
                   page.write_text(text, encoding='utf-8')
+
+          notes = {'MECHANICAL_BASELINE':'baseline', 'BUILD_LOG':'showcase#journal',
+                   'CURRENT_STATE':'showcase', 'CHECKLIST':'roadmap',
+                   'LONGEVITY_AND_FUN':'roadmap#engine', 'PARTS':'dream',
+                   'AUDIO_PLAN':'audio', 'CARFAX_HISTORY':'history', 'TOOLS':'tools'}
+          for page in Path('_site').glob('*.html'):
+              text = page.read_text(encoding='utf-8')
+              for note, route in notes.items():
+                  name, sep, fragment = route.partition('#')
+                  text = text.replace('href="' + note + '.md"', 'href="' + name + '.html' + sep + fragment + '"')
+              page.write_text(text, encoding='utf-8')
+
+          # Report filenames only. Never echo a matched identifier in public logs.
+          vin = re.compile(rb'(?i)(?<![a-z0-9])JN1[A-HJ-NPR-Z0-9]{14}(?![a-z0-9])')
+          for file in Path('_site').rglob('*'):
+              if file.is_file() and vin.search(file.read_bytes()):
+                  raise SystemExit('Review vehicle identifier in ' + str(file))
           PY
 
       - name: Upload static site
