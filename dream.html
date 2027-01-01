@@ -37,7 +37,7 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 @media(max-width:650px){.spec{margin-left:0}.spec a{font-size:13px}.order{gap:4px 12px}summary small{display:none}.tray output{flex:1 1 100%}.tray{padding-top:9px}#stats .card{padding:12px}#stats h3{font-size:17px}.filter select{flex:1}.tray .btn{flex:1}}
 </style></head>
 <body><main class="shell">
-<nav class="topbar"><b>FOREVER Z</b><div class="toplinks"><a class="btn" href="showcase.html">← Build journal</a><a class="btn" href="#parts">Parts</a><a class="btn" href="wishlist.html">Gift wishlist</a></div></nav>
+<nav class="topbar"><b>FOREVER Z</b><div class="toplinks"><a class="btn" href="showcase.html">← Build journal</a><a class="btn" href="#parts">Parts</a><a class="btn" href="#drivetrain" id="driveLink">Drivetrain</a><a class="btn" href="wishlist.html">Gift wishlist</a></div></nav>
 <header class="hero"><div class="copy">
 <div class="eyebrow">2013 NISSAN 370Z NISMO · 6MT · #0662</div>
 <h1>DREAM <span>BUILD</span></h1>
@@ -46,8 +46,8 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <section id="parts"><div class="section-head"><div><div class="eyebrow">THE GARAGE · PARTS PLAN</div><h2>What goes on the shelf first?</h2></div><button class="btn" id="starter">Load first 10</button></div>
 <p>Pick parts for #0662 or load our first ten to replace your picks. Mark what’s on the shelf and what’s on the car. Picks and progress stay in this browser.</p>
 <div class="grid three" id="stats"><div class="card"><div class="eyebrow">LISTINGS &amp; STARTING PRICES</div><h3 id="listed"></h3></div><div class="card"><div class="eyebrow">ESTIMATES</div><h3 id="estimated"></h3></div><div class="card"><div class="eyebrow">STILL TO BUY · ALL PROJECTS</div><h3 id="remaining"></h3></div></div>
-<p class="explain">Price check · December 14, 2026 · USD. Listed prices are snapshots. Struck-through amounts show regular prices. Starting prices may change with options. Estimates stay in the budget until we have a match. Holds are excluded. Fitment notes use seller catalogs for the 2013 NISMO 6MT. Confirm options by VIN. Z1 numbers identify store listings.</p>
-<div class="toplinks filter"><input type="search" placeholder="Find a part or number" aria-label="Search parts"><select id="filter" aria-label="View parts"><option>All parts</option><option>My picks</option><option>First 10</option><option>Listed prices</option><option>Estimates</option><option>Holds</option><option>Planned</option><option>Purchased</option><option>Installed</option></select><button class="btn" id="reset">Show all</button></div>
+<p class="explain">Drivetrain review · December 31, 2026 · Earlier prices from December 14, 2026 · USD. Listed prices are snapshots. Struck-through amounts show regular prices. Starting prices may change with options. Estimates stay in the budget until we have a match. Holds include alternatives and incompatible parts. They are excluded from totals. Fitment notes use seller catalogs for the 2013 NISMO 6MT. Confirm options by VIN. Z1 numbers identify store listings.</p>
+<div class="toplinks filter" id="drivetrain"><input type="search" placeholder="Find a part or number" aria-label="Search parts"><select id="filter" aria-label="View parts"><option>All parts</option><option>Drivetrain</option><option>Fluid service</option><option>My picks</option><option>First 10</option><option>Listed prices</option><option>Estimates</option><option>Holds</option><option>Planned</option><option>Purchased</option><option>Installed</option></select><button class="btn" id="reset">Show all</button></div>
 <p id="none" hidden>No matching parts. Try another search or show all.</p><p id="warning" role="status" hidden>Browser storage is unavailable. Changes only last while this page is open.</p>
 <details><summary><small>01</small>Engine refresh<strong></strong></summary><p>Check hot oil pressure, compression and leak-down first. If the front cover comes off, price the overlapping work together. Healthy rings and heads stay put.</p>
 <article class="part" data-id="0" data-kind="Listed">
@@ -173,7 +173,7 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <article class="part" data-id="29" data-kind="Estimate">
 <label><input type="checkbox" value="180000"  ><span>Fast Intentions resonated cat-back</span><b>$1,800.00</b></label>
 <div class="spec"><div><em>Estimate</em> </div>
-<p>Fast Intentions lists $1,599–$2,449 across configurations. Confirm the resonated price and V1 NISMO tip position.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://fastintentions.com/product/nissan-370z-exhaust/">Fast Intentions ↗</a><select aria-label="Status for Fast Intentions resonated cat-back"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<p>Fast Intentions lists $1,599–$2,449 across configurations. Confirm the resonated price and V1 NISMO tip position. Z1 rules out its #23905 differential brace with this exhaust.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://fastintentions.com/product/nissan-370z-exhaust/">Fast Intentions ↗</a><select aria-label="Status for Fast Intentions resonated cat-back"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="30" data-kind="Estimate">
 <label><input type="checkbox" value="8000"  ><span>Exhaust hangers</span><b>$80.00</b></label>
 <div class="spec"><div><em>Estimate</em> <code>20722-AF400 · 20651-AA000</code></div>
@@ -183,7 +183,24 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <div class="spec"><div><em>Estimate</em> </div>
 <p>Request a quote including the EcuTek license, baseline and final dyno pulls.</p><div class="order"><select aria-label="Status for Custom EcuTek dyno tune"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 </details>
-<details><summary><small>04</small>Six-speed and clutch<strong></strong></summary><p>Keep the pedal comfortable in traffic. When the transmission comes out, check what’s already in the clutch and CSC kits before buying the smaller pieces.</p>
+<details><summary><small>04</small>Six-speed, clutch and fluids<strong></strong></summary><p>Start with fluids if service history is unknown. Choose “Fluid service” in the filter for the four supply lines. Save the clutch, flywheel and one slave conversion for the same shop appointment. Confirm the installer accepts customer parts before starting the return window.</p>
+<article class="part" data-id="77" data-kind="Listed">
+<label><input type="checkbox" value="7095" ><span>OEM 6MT fluid service kit</span><b>$70.95</b></label>
+<div class="spec"><div><em>Listed</em> <code>Z1 #52162</code></div>
+<p>DIY on a level lift. Four bottles of Nissan MTF and one drain washer. Verify 75W-85 GL-4 and fill plug sealing requirements. Check that the fill plug opens before draining.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/manual-transmission/assembled-by-z1-motorsports/oem-370z-g37-transmission-service-kit-manual-p-52162.html">Z1 #52162 ↗</a><select aria-label="Status for OEM 6MT fluid service kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="78" data-kind="Listed">
+<label><input type="checkbox" value="2202" ><span>Rear differential oil · two quarts</span><b>$22.02</b></label>
+<div class="spec"><div><em>Listed</em> <code>Z1 #35189</code></div>
+<p>DIY on a level lift. Factory manual-transmission car with stock differential. GL-5 80W-90 at $11.01 per quart. Add two fresh plug washers. Verify specification again if the LSD changes.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/rear-differential/nissan/oem-nissan-80w-90-gl-diff-oil-p-35189.html">Z1 #35189 ↗</a><select aria-label="Status for Rear differential oil · two quarts"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="79" data-kind="Estimate">
+<label><input type="checkbox" value="600" ><span>Differential plug washers ×2</span><b>$6.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Estimate for fill and drain seals. Match both plugs before ordering. Skip if supplied in a service kit.</p><div class="order"><select aria-label="Status for Differential plug washers ×2"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="80" data-kind="Estimate">
+<label><input type="checkbox" value="1500" ><span>Clutch hydraulic fluid</span><b>$15.00</b></label>
+<div class="spec"><div><em>Estimate</em> </div>
+<p>Separate reservoir. Buy a fresh sealed bottle near service time. Verify the cap and factory manual for DOT 3 equivalent. Have the shop diagnose leakage or a sinking pedal before bleeding.</p><div class="order"><select aria-label="Status for Clutch hydraulic fluid"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+
 <article class="part" data-id="32" data-kind="Starting price">
 <label><input type="checkbox" value="7499" data-first ><span>Z1 M-Spec shift knob kit · Fairlady style</span><b>$74.99</b></label>
 <div class="spec"><div><em>Starting price</em> <s>$99.99</s> </div>
@@ -191,17 +208,17 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <article class="part" data-id="33" data-kind="Starting price">
 <label><input type="checkbox" value="69999"  ><span>Z1 V2 CSC elimination kit</span><b>$699.99</b></label>
 <div class="spec"><div><em>Starting price</em> </div>
-<p>Z1 V2 for the 370Z 6MT. Check clutch stack height and kit options. Skip the CSC add-on on the clutch page if ordering here.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/transmission/z1-motorsports/z1-370z-g37-v2-csc-elimination-kit-p-54892.html">Z1 #54892 ↗</a><select aria-label="Status for Z1 V2 CSC elimination kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<p>Z1 V2 for the 370Z 6MT. Shop job. Verify the 82–89 mm clutch stack range and correct shim. Choose this OR the ZSpeed CMAK. Skip the CSC add-on on the clutch page if ordering here.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/transmission/z1-motorsports/z1-370z-g37-v2-csc-elimination-kit-p-54892.html">Z1 #54892 ↗</a><select aria-label="Status for Z1 V2 CSC elimination kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="34" data-kind="Starting price">
 <label><input type="checkbox" value="64999"  ><span>Z1 street clutch and flywheel kit</span><b>$649.99</b></label>
 <div class="spec"><div><em>Starting price</em> <s>$849.99</s> </div>
 <p>Z1 base package includes a clutch, lightweight flywheel and stainless line. Confirm the street disc and flywheel options. CSC is optional.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-clutch-and-flywheel-kit-p-5170.html">Z1 #5170 ↗</a><select aria-label="Status for Z1 street clutch and flywheel kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="35" data-kind="Listed">
-<label><input type="checkbox" value="18951"  ><span>OEM clutch master cylinder</span><b>$189.51</b></label>
+<label><input type="checkbox" value="18945"  ><span>OEM clutch master cylinder</span><b>$189.45</b></label>
 <div class="spec"><div><em>Listed</em> <code>30610-JK00B</code></div>
 <p>Nissan 370Z manual transmission master cylinder.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/clutch-master-cylinder/nissan/oem-370z-clutch-master-cylinder-p-7397.html">Z1 #7397 ↗</a><select aria-label="Status for OEM clutch master cylinder"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="36" data-kind="Sale">
-<label><input type="checkbox" value="2890"  ><span>Stainless clutch line</span><b>$28.90</b></label>
+<label><input type="checkbox" value="3060"  ><span>Stainless clutch line</span><b>$30.60</b></label>
 <div class="spec"><div><em>Sale</em> <s>$34.00</s> </div>
 <p>Z1 stainless clutch line. Already supplied with the clutch package.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-stainless-steel-clutch-line-p-4691.html">Z1 #4691 ↗</a><select aria-label="Status for Stainless clutch line"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="37" data-kind="Listed">
@@ -213,23 +230,33 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <div class="spec"><div><em>Listed</em> <code>12279-3TS0A</code></div>
 <p>Rear crank seal listed for May 2012 through June 2014 production. Check the build date and inspect for leaks first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.nissanpartsdeal.com/parts-list/2013-nissan-370z/engine_mechanical/cylinder_block_oil_pan.html">NissanPartsDeal ↗</a><select aria-label="Status for Rear main seal"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="39" data-kind="Listed">
-<label><input type="checkbox" value="3488"  ><span>Flywheel hardware</span><b>$34.88</b></label>
+<label><input type="checkbox" value="3456"  ><span>Flywheel hardware</span><b>$34.56</b></label>
 <div class="spec"><div><em>Listed</em> <code>12315-8J100 ×8</code></div>
-<p>Eight at $4.36 for the factory flywheel. Check the hardware requirement on the replacement flywheel.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/piston-crankshaft-and-flywheel/nissan/oem-vq-manual-transmission-flywheel-bolt-p-6273.html">Z1 #6273 ↗</a><select aria-label="Status for Flywheel hardware"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<p>Eight at $4.32 for the factory flywheel. Check the hardware requirement on the replacement flywheel.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/piston-crankshaft-and-flywheel/nissan/oem-vq-manual-transmission-flywheel-bolt-p-6273.html">Z1 #6273 ↗</a><select aria-label="Status for Flywheel hardware"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="40" data-kind="Sale">
 <label><input type="checkbox" value="19599"  ><span>Transmission mount</span><b>$195.99</b></label>
 <div class="spec"><div><em>Sale</em> <s>$229.99</s> </div>
-<p>Z1 urethane mount for the rear-drive Z34. Expect more vibration than factory rubber.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-urethane-transmission-mount-p-6580.html">Z1 #6580 ↗</a><select aria-label="Status for Transmission mount"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
-<article class="part" data-id="41" data-kind="Starting price">
-<label><input type="checkbox" value="2299"  ><span>Shifter bushings</span><b>$22.99</b></label>
-<div class="spec"><div><em>Starting price</em> </div>
+<p>Lift job. Inspect the crossmember for scrape damage and the rubber for separation first. Support the gearbox independently. Try this urethane mount alone before changing engine or shifter bushings. Expect more vibration.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-urethane-transmission-mount-p-6580.html">Z1 #6580 ↗</a><select aria-label="Status for Transmission mount"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="41" data-kind="Sale">
+<label><input type="checkbox" value="2069"  ><span>Shifter bushings</span><b>$20.69</b></label>
+<div class="spec"><div><em>Sale</em> </div>
 <p>Z1 solid shifter support bracket bushings for the factory 6MT bracket. Expect more vibration. Confirm included options.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-solid-shifter-support-bracket-bushings-p-26542.html">Z1 #26542 ↗</a><select aria-label="Status for Shifter bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="72" data-kind="Hold">
+<label><input type="checkbox" value="0" disabled><span>ZSpeed CMAK V4 · alternate release system</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> </div>
+<p>$599.99 · ZSP-CMAKB-370. External slave conversion. Alternative to Z1 V2, excluded from totals. Confirm clutch and flywheel compatibility and included hydraulics before ordering.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://zspeed.com/products/zspeed-billet-v4-cmak">ZSpeed ↗</a><select aria-label="Status for ZSpeed CMAK V4 · alternate release system"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="73" data-kind="Hold">
+<label><input type="checkbox" value="0" disabled><span>South Bend Stage 2 Daily · alternate clutch</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> </div>
+<p>$681 starting reference · NSK1000-HD-O-PD. Organic street disc. Get a matched flywheel quote and confirm the Quiet option. This replaces the clutch choice in the Z1 package. Avoid buying both.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://zspeed.com/products/south-bend-clutch-stage-2-daily-clutch-kit">ZSpeed ↗</a><select aria-label="Status for South Bend Stage 2 Daily · alternate clutch"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+
 </details>
-<details><summary><small>05</small>Differential and mounts<strong></strong></summary><p>Keep the factory gearing for highway drives. Check the bushings first. A helical limited-slip differential is a someday upgrade.</p>
-<article class="part" data-id="42" data-kind="Estimate">
-<label><input type="checkbox" value="15000"  ><span>Differential bushings</span><b>$150.00</b></label>
-<div class="spec"><div><em>Estimate</em> </div>
-<p>Confirm a complete front and rear bushing set for the differential carrier.</p><div class="order"><select aria-label="Status for Differential bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<details><summary><small>05</small>Differential and mounts<strong></strong></summary><p>Keep the factory gearing for highway drives. On the lift, inspect the driveshaft for impact damage, CV boots for grease, hubs for play, mounting points for corrosion and seals for leaks. Check rear subframe bushings and alignment before buying arms. For a takeoff click, see <a href="https://static.nhtsa.gov/odi/tsbs/2020/MC-10171221-0001.pdf">Nissan’s axle bulletin</a>. For DIY removal, borrow the <a href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-rear-differential-bushing-removal-tool-p-11086.html">Z1 #11086 bushing tool</a> or budget $119.99 outside parts totals. Confirm lift access, a transmission jack and overnight storage before disassembly.</p>
+<article class="part" data-id="42" data-kind="Listed">
+<label><input type="checkbox" value="11499" ><span>Differential bushings</span><b>$114.99</b></label>
+<div class="spec"><div><em>Listed</em> <code>Z1 #10356</code></div>
+<p>Inspect first. Look for fluid trails below the rear mount and excessive movement. Z1 urethane set includes the rear bushing, sleeve and both front mounts. Shop or experienced DIY with the differential supported and a press tool.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-urethane-rear-differential-bushing-set-p-10356.html">Z1 #10356 ↗</a><select aria-label="Status for Differential bushings"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+
 <article class="part" data-id="43" data-kind="Sale">
 <label><input type="checkbox" value="20999"  ><span>Finned differential cover</span><b>$209.99</b></label>
 <div class="spec"><div><em>Sale</em> <s>$249.99</s> </div>
@@ -241,7 +268,7 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <article class="part" data-id="45" data-kind="Starting price">
 <label><input type="checkbox" value="239999"  ><span>Helical limited-slip differential</span><b>$2,399.99</b></label>
 <div class="spec"><div><em>Starting price</em> </div>
-<p>Quaife base price. Factory VLSD cars need the correct stub shaft arrangement. Confirm the differential before buying bearings or seals.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/differential-upgrades/quaife/quaife-limited-slip-differential-lsd-p-2397.html">Z1 #2397 ↗</a><select aria-label="Status for Helical limited-slip differential"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<p>Specialist only. Keep the factory VLSD unless traction testing warrants a change. Z1 lists two paths for the Quaife on a VLSD car, a base unit plus stub shaft or a factory-LSD unit with machining of the long stub. Quote setup and shafts first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/differential-upgrades/quaife/quaife-limited-slip-differential-lsd-p-2397.html">Z1 #2397 ↗</a><select aria-label="Status for Helical limited-slip differential"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
 <article class="part" data-id="46" data-kind="Estimate">
 <label><input type="checkbox" value="25000"  ><span>Differential installation kit</span><b>$250.00</b></label>
 <div class="spec"><div><em>Estimate</em> </div>
@@ -250,6 +277,19 @@ output span{display:block;font-size:12px;color:var(--soft);font-weight:500}
 <label><input type="checkbox" value="22499"  ><span>Street engine mounts</span><b>$224.99</b></label>
 <div class="spec"><div><em>Sale</em> <s>$249.99</s> </div>
 <p>Z1 urethane motor mounts, preassembled pair. Check cabin vibration expectations before replacing healthy rubber.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370zg37q50q60r35-urethane-motor-mounts-p-5587.html">Z1 #5587 ↗</a><select aria-label="Status for Street engine mounts"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="74" data-kind="Hold">
+<label><input type="checkbox" value="0" disabled><span>Z1 rear differential brace</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> <code>Z1 #23905</code></div>
+<p>$119.99 observed. Incompatible with our planned Fast Intentions cat-back per Z1. Revisit only if the exhaust changes. Repair a failed bushing first.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/z1-products/z1-motorsports/z1-370z-g37-rear-differential-brace-p-23905.html">Z1 #23905 ↗</a><select aria-label="Status for Z1 rear differential brace"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="75" data-kind="Hold">
+<label><input type="checkbox" value="0" disabled><span>FDF rear W-brace</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> </div>
+<p>From $322.33. Photograph the original brace and mounting points after the underbody scrape. Replace only if needed. Confirm exhaust and ground clearance with the chosen setup.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.fdfraceshop.com/collections/g37-370z/products/nissan-370z-w-brace">FDF ↗</a><select aria-label="Status for FDF rear W-brace"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+<article class="part" data-id="76" data-kind="Hold">
+<label><input type="checkbox" value="0" disabled><span>NISMO three-piece body brace kit</span><b>—</b></label>
+<div class="spec"><div><em>Hold</em> <code>Z1 #4746</code></div>
+<p>Discontinued per Z1. Archive reference only. The planned intake and oil cooler complicate fitment. Keep the factory performance dampers.</p><div class="order"><a target="_blank" rel="noopener noreferrer" href="https://www.z1motorsports.com/nismo/nismo/nismo-370z-body-brace-kit-p-4746.html">Z1 #4746 ↗</a><select aria-label="Status for NISMO three-piece body brace kit"><option>Planned</option><option>Purchased</option><option>Installed</option></select></div></div></article>
+
 </details>
 <details><summary><small>06</small>Suspension and steering<strong></strong></summary><p>The Z feels good on the highway. Around town, every rough patch comes through. Check for play and worn rubber before buying arms, then match the rear setup to the air suspension.</p>
 <article class="part" data-id="48" data-kind="Starting price">
@@ -374,7 +414,7 @@ const first = parts.filter(p => p.box.hasAttribute('data-first'))
 const listed = p => !['Estimate','Hold'].includes(p.kind)
 const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const money = n => currency.format(n/100)
-const overlaps = [[2,3,749],[4,10,2404],[36,34,2890]]
+const overlaps = [[2,3,749],[4,10,2404],[36,34,3060]]
 function cost(group, context = group){
   const ids = new Set(context.map(p=>p.id))
   return group.reduce((sum,p)=>{
@@ -401,7 +441,7 @@ function show(){
   const term = search.value.trim().toLowerCase()
   const mode = filter.value
   const visible = parts.filter(p=>{
-    const match = mode==='All parts' || (mode==='My picks' && p.box.checked) ||
+    const match = (mode==="Fluid service" && p.id>=77 && p.id<=80) || (mode==='Drivetrain' && ((p.id>=32 && p.id<=47) || (p.id>=72 && p.id<=80))) || mode==='All parts' || (mode==='My picks' && p.box.checked) ||
       (mode==='First 10' && first.includes(p)) || (mode==='Listed prices' && listed(p)) ||
       (mode==='Estimates' && p.kind==='Estimate') || (mode==='Holds' && p.kind==='Hold') ||
       p.status.value===mode
@@ -423,7 +463,7 @@ function update(){
   const pickedContext = parts.filter(p=>p.box.checked || !planned(p))
   for(const p of parts) p.status.classList.toggle('done',!planned(p))
   $('#remaining').textContent = money(cost(parts.filter(planned),parts))
-  $('#progress').textContent = ['Purchased','Installed'].map(s=>parts.filter(p=>p.status.value===s).length+' '+s.toLowerCase()).join(' · ')+' · '+parts.filter(p=>p.kind==='Hold').length+' fitment holds'
+  $('#progress').textContent = ['Purchased','Installed'].map(s=>parts.filter(p=>p.status.value===s).length+' '+s.toLowerCase()).join(' · ')+' · '+parts.filter(p=>p.kind==='Hold').length+' holds'
   $('output').textContent = picks.length+' picked · '+money(cost(picks))
   const line=document.createElement('span')
   line.textContent = money(cost(due,pickedContext))+' to buy · '+picks.filter(p=>p.kind==='Estimate').length+' estimates'
@@ -461,5 +501,7 @@ filter.onchange=show
 document.querySelector('#parts').addEventListener('change',e=>{
   if(e.target.closest('.part')){save();update()}
 })
-update()
+$('#driveLink').onclick=()=>view('Drivetrain')
+if(location.hash==='#drivetrain') view('Drivetrain')
+else update()
 </script></body></html>
