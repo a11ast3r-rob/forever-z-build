@@ -11,7 +11,7 @@
     ['Audio + sound treatment','4-ga amp power / signal wiring','INSTALLING','selected','Main power and ground terminate at the amp behind the passenger seat; RCA/remote run from the Kenwood. Main fuse stays close to the battery.','4-ga • fused near battery • RCA + remote',[]],
     ['Audio + sound treatment','Door / hatch damping + foam','IN PROGRESS','selected','Treat doors, hatch panels and spare well where resonance or trim contact actually needs it. Preserve drains, access and serviceability.','butyl • closed-cell foam • Tesa • no MLV requirement',[]],
     ['Tires + future wheels','Continental ExtremeContact DWS06 Plus','Selected if needed','selected','Replacement set for the stock 19-inch NISMO RAYS only if the mounted tires fail arrival inspection.','245/40ZR19 98Y XL front ×2 • 285/35ZR19 99Y rear ×2',[['Exact Tire Rack set','https://www.tirerack.com/tires/tires.jsp?fromCompare1=yes&frontTire=44YR9DWS06PXL&partnum=44YR9DWS06PXL&rearTire=835YR9DWS06P&tireMake=Continental&tireModel=ExtremeContact+DWS+06+Plus&vehicleSearch=false']]],
-    ['Tires + future wheels','RAYS Gram Lights 57DR — Gunblue II','Future vision','future','The eventual 18-inch wheel look; factory NISMO RAYS stay with the car.','Target: 18×9.5 +22 F • 18×10.5 +12 R • verify brake clearance',[['Z1 / 57DR','https://www.z1motorsports.com/rays/rays/rays-gram-lights-57dr-wheel-single-gunblue-ii-p-12796.html']]],
+    ['Tires + future wheels','White factory NISMO RAYS','Future vision','future','Keep the original forged 19-inch wheels and explore a white powder coat.','Inspect wheels and get a refinishing quote before booking.',[['Dream build','dream.html#chassis']]],
 
     ['Cooling + longevity','Z1 370Z / G37 Oil Cooler Kit','PLANNED AFTER BASELINE','research','Observed oil temperature is about 220°F in current driving. Keep logging conditions; the cooler remains a longevity/thermal-margin plan rather than a reaction to one normal-use reading.','370Z/NISMO fitment • thermostatic 25-row direction',[['Z1 oil cooler','https://www.z1motorsports.com/z1-products/z1-motorsports/z1-motorsports-370z-g37-oil-cooler-kit-p-4135.html']]],
 
@@ -28,7 +28,7 @@
   const groups = [...new Set(products.map(p => p[0]))];
   const groupNotes = {
     'Audio + sound treatment':'Do the deadening while the interior is apart',
-    'Tires + future wheels':'Factory RAYS first; 57DR later',
+    'Tires + future wheels':'Factory RAYS in white',
     'Cooling + longevity':'Measure first; buy second',
     'Air + alignment geometry':'Inspect the 144k chassis first; build the stealth air system once'
   };
@@ -69,9 +69,9 @@
   const wheelCard = wheelSelect?.closest('.module');
   if (wheelCard) {
     const p = wheelCard.querySelector('p');
-    if (p) p.textContent = 'Factory 19-inch NISMO RAYS stay first. If the mounted tires fail inspection, the immediate replacement is Continental ExtremeContact DWS06 Plus in 245/40ZR19 front and 285/35ZR19 rear. Gunblue 57DRs remain the later wheel vision.';
+    if (p) p.textContent = 'Factory 19-inch NISMO RAYS stay first. If the mounted tires fail inspection, the immediate replacement is Continental ExtremeContact DWS06 Plus in 245/40ZR19 front and 285/35ZR19 rear. The dream finish is white powder coat.';
     const meta = wheelCard.querySelector('.module-meta');
-    if (meta) meta.innerHTML = '<span class="mini">245/40ZR19 front</span><span class="mini">285/35ZR19 rear</span><span class="mini">57DR later</span>';
+    if (meta) meta.innerHTML = '<span class="mini">245/40ZR19 front</span><span class="mini">285/35ZR19 rear</span><span class="mini">White finish planned</span>';
   }
 
   const audioBaseline = document.querySelector('[data-check="audio-baseline"]')?.closest('.check');

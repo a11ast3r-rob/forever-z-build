@@ -48,6 +48,12 @@
 .photo-lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh}.photo-lightbox::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(7px)}.lightbox-shell{position:relative;background:#07090c;border:1px solid #2a323d;border-radius:22px;padding:10px;box-shadow:0 30px 100px rgba(0,0,0,.65)}.lightbox-shell img{display:block;max-width:calc(94vw - 24px);max-height:calc(88vh - 24px);width:auto;height:auto;object-fit:contain;border-radius:14px}.lightbox-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(5,7,10,.78);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}.hero-photo img,.feature-media img,.shot img,.journal-card img{transition:transform .18s ease,filter .18s ease}.hero-photo img:hover,.feature-media img:hover,.shot img:hover,.journal-card img:hover{transform:scale(1.008);filter:brightness(1.035)}
 @media(max-width:900px){.hero-public,.feature{grid-template-columns:1fr}.hero-photo{min-height:330px}.statbar,.next-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.feature-media{min-height:440px}.followbox{grid-template-columns:1fr}.follow-actions{justify-content:flex-start}}
 @media(max-width:650px){.public-nav{position:static;align-items:flex-start;flex-direction:column}.hero-copy{min-height:390px;padding:25px}.hero-photo{min-height:0;aspect-ratio:16/10;padding:8px}.hero-photo img{max-height:none}.statbar,.gallery,.journal-grid,.next-grid,.feature-points{grid-template-columns:1fr}.build-items{grid-template-columns:1fr}.build-item:nth-child(odd){border-right:0}.feature-media{min-height:0;aspect-ratio:3/4;padding:8px}.feature-media img{max-height:none}.shot img{aspect-ratio:3/4}.journal-card img{height:auto;aspect-ratio:3/4}}
+.dream-strip{display:block;position:relative;width:100%;aspect-ratio:2.95;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#101a23;cursor:zoom-in;padding:0;margin:0 0 14px}
+.dream-strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 69%;position:absolute;inset:0}
+.dream-strip span{position:absolute;left:14px;top:12px;color:#fff;background:#080c12db;border:1px solid #ffffff35;border-radius:20px;font:800 10px/1.3 system-ui;letter-spacing:.13em;padding:6px 11px;pointer-events:none}
+.dream-strip span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff555e;margin-right:7px;vertical-align:1px}
+.dream-strip:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:700px){.dream-strip{aspect-ratio:2.05;border-radius:16px}.dream-strip span{top:8px;left:9px;font-size:9px;padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -66,6 +72,10 @@
   </div>
 </nav>
 
+<button type="button" class="dream-strip" aria-label="Open the full blue-hour dragon wallpaper" aria-haspopup="dialog">
+  <img src="assets/public/blue-hour.webp" width="852" height="1846" alt="Pearl white 370Z with a dragon wrap and white wheels reflected on wet pavement beneath misty mountains" fetchpriority="high">
+  <span>DREAM BUILD ↗</span>
+</button>
 <header class="hero-public">
   <div class="hero-copy">
     <div>
@@ -229,6 +239,13 @@
   }
   const lightbox=document.getElementById('photoLightbox');
   const lightboxImage=document.getElementById('lightboxImage');
+  const strip=document.querySelector('.dream-strip');
+  strip.addEventListener('click',()=>{
+    const photo=strip.querySelector('img');
+    lightboxImage.src=photo.src;
+    lightboxImage.alt=photo.alt;
+    lightbox.showModal();
+  });
   function wireLightbox(){
     document.querySelectorAll('[data-full], .shot img, .journal-card img, .build-item-media img').forEach(img=>{
       if(img.dataset.lightboxReady) return;
